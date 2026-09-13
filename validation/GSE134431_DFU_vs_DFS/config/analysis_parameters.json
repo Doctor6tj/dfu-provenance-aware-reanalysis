@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "analysis_id": "GSE134431_DFU_DFS_VALIDATION",
+  "inputs": {
+    "source_rpkm_workbook": {
+      "path": "03_data/raw_external_READ_ONLY/GSE134431/GSE134431_181016_diabetic_rna-seq_results.gene.rpkm.xlsx",
+      "sha256": "252eeb2727a11bb768b56108ead4d6022051b49ffaf36c49f73bf50b94e55c21"
+    },
+    "sample_manifest": {
+      "path": "validation/GSE134431_DFU_vs_DFS/config/sample_manifest.csv",
+      "sha256": "e5fdff3532d784a897df8c672f4c66f7a4622c959b69ea5f1b754b31a8d1ce5c"
+    },
+    "gse80178_dfu_vs_dfs_reference": {
+      "path": "validation/GSE134431_DFU_vs_DFS/reference/gse80178_dfu_vs_dfs_gene_effects.tsv.gz",
+      "sha256": "1c4771067c264404ada1ffdb4506e81df67296ddb21adc81d5e91ceee8eb7525"
+    }
+  },
+  "cohort": {
+    "primary": {"n": 21, "DFU": 13, "DFS": 8},
+    "overlap31_sensitivity": {
+      "n": 19,
+      "DFU": 12,
+      "DFS": 7,
+      "excluded_gsm": ["GSM3946488", "GSM3946502"]
+    }
+  },
+  "preprocessing": {
+    "input_measure": "official source-processed RPKM",
+    "transformation": "log2(RPKM + 1)",
+    "additional_between_sample_normalization": "none",
+    "expression_based_prefilter": "none",
+    "invalid_row_policy": "remove only rows with blank source gene symbol or nonfinite sample values"
+  },
+  "annotation": {
+    "database": "org.Hs.eg.db 3.22.0",
+    "source_keytype": "SYMBOL",
+    "cross_study_identifier": "ENTREZID",
+    "ambiguous_symbol_policy": "exclude from Entrez aggregation unless exactly one nonmissing Entrez ID is mapped",
+    "multiple_symbols_per_entrez_policy": "median log2(RPKM+1) across unambiguously mapped source rows"
+  },
+  "model": {
+    "engine": "limma 3.66.0",
+    "design": "~0 + factor(group_code, levels=c('DFU','DFS'))",
+    "contrast": "DFU-DFS",
+    "empirical_bayes": {"trend": false, "robust": true, "winsor_tail_p": [0.05, 0.10]}
+  },
+  "multiplicity": {
+    "method": "Benjamini-Hochberg",
+    "fdr_threshold": 0.05,
+    "fold_change_threshold": null
+  },
+  "cross_study_rule": {
+    "common_space": "intersection of unambiguously mapped ENTREZID values",
+    "raw_expression_pooling": false,
+    "meta_analysis": false,
+    "requirements": [
+      "GSE80178 primary BH FDR below 0.05",
+      "GSE134431 primary BH FDR below 0.05",
+      "same nonzero primary logFC sign",
+      "GSE134431 overlap-31 sensitivity retains that nonzero sign"
+    ]
+  },
+  "pathway_boundary": {
+    "minimum_independent_compatible_studies": 2,
+    "prospectively_specified_pathway_collection_available": false,
+    "post_hoc_collection_selection_allowed": false,
+    "enrichment_execution_allowed": false
+  },
+  "expected_results": {
+    "primary_gene_BH_FDR_lt_0_05": 4976,
+    "sensitivity_gene_BH_FDR_lt_0_05": 4995,
+    "common_entrez_genes": 17986,
+    "robust_cross_study_genes": 0
+  },
+  "software": {
+    "R": "4.5.3",
+    "readxl": "1.4.5",
+    "limma": "3.66.0",
+    "AnnotationDbi": "1.72.0",
+    "org.Hs.eg.db": "3.22.0",
+    "jsonlite": "2.0.0",
+    "digest": "0.6.39"
+  }
+}

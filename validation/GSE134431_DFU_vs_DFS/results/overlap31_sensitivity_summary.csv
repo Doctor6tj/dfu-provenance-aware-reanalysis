@@ -1,0 +1,13 @@
+metric,value
+entrez_genes,26107
+nonzero_effect_pairs,22567
+same_nonzero_direction_pairs,21124
+same_nonzero_direction_fraction,0.936057074489299
+pearson_logFC,0.984430115909332
+spearman_logFC,0.953635630125422
+primary_BH_FDR_lt_0_05,4976
+sensitivity_BH_FDR_lt_0_05,4995
+significant_in_both_and_direction_stable,4465
+primary_only,511
+sensitivity_only,530
+direction_changed,4983

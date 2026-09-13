@@ -9,7 +9,7 @@ All primary expression inputs are public. Download them from the NCBI Gene Expre
 - [GSE199939](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE199939)
 - [GSE165816](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE165816)
 
-The public files are not bundled in this repository. Place downloaded files under the following read-only layout before a full rerun:
+The public files are not bundled in this repository. Place downloaded files under the following read-only layout before a full reproduction:
 
 ```text
 03_data/
@@ -22,6 +22,7 @@ The public files are not bundled in this repository. Place downloaded files unde
       GSE80178_series_matrix.txt.gz
     GSE134431/
       GSE134431_family.xml.tgz
+      GSE134431_181016_diabetic_rna-seq_results.gene.rpkm.xlsx
     GSE143735/
       GSE143735_family.xml.tgz
     GSE199939/
@@ -37,7 +38,18 @@ The public files are not bundled in this repository. Place downloaded files unde
           41467_2021_27801_MOESM4_ESM.xlsx
 ```
 
-The complete expected path, filename, size, source URL when recorded, and SHA-256 inventory is in `03_data/metadata/SOURCE_FILE_MANIFEST.csv`. Legacy machine-local source locations were removed from the public copy; public URLs and identity hashes were retained.
+## GSE134431 validation input
+
+M09 uses the official source-processed RPKM workbook:
+
+- Filename: `GSE134431_181016_diabetic_rna-seq_results.gene.rpkm.xlsx`
+- Direct GEO file: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE134nnn/GSE134431/suppl/GSE134431_181016_diabetic_rna-seq_results.gene.rpkm.xlsx
+- Expected size: 6,012,062 bytes
+- SHA-256: `252eeb2727a11bb768b56108ead4d6022051b49ffaf36c49f73bf50b94e55c21`
+
+The public script reads this workbook directly, applies the documented `log2(RPKM + 1)` transformation, and does not pool its raw expression matrix with GSE80178. The sample interface and all fixed parameters are in `validation/GSE134431_DFU_vs_DFS/config`.
+
+The complete expected path, filename, size, public URL when recorded, and SHA-256 inventory is in `03_data/metadata/SOURCE_FILE_MANIFEST.csv`. Machine-local source locations are omitted from the public copy; public URLs and identity hashes are retained.
 
 For GSE165816, the 14-library core manifest is authoritative for the supporting analysis. Forearm and peripheral-blood libraries are excluded. For GSE199939, public files may be retained for background inspection, but the series must not enter the core DFU analysis.
 

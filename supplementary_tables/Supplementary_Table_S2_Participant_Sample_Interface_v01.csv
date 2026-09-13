@@ -1,25 +1,25 @@
 ﻿Analytic participant/specimen unit,Dataset ID(s),Biological group(s),DFU status class,Healing status class,Tissue compartment(s),Tissue locality class(es),GSM accession(s),Accession rows,Unique sample objects,Primary-analysis accessions used,Supporting-analysis accessions used,Role in present study,Uncertainty flag(s)
-Gse134431 DFS 011,GSE134431,Diabetic foot skin nonulcerated,Diabetes without verified current DFU,Not applicable,Foot skin,Local foot,GSM3946485,1,1,0,0,Nonulcerated diabetic foot-skin context,None
-Gse134431 DFS 020,GSE134431,Diabetic foot skin nonulcerated,Diabetes without verified current DFU,Not applicable,Foot skin,Local foot,GSM3946486,1,1,0,0,Nonulcerated diabetic foot-skin context,None
-Gse134431 DFS 021,GSE134431,Diabetic foot skin nonulcerated,Diabetes without verified current DFU,Not applicable,Foot skin,Local foot,GSM3946487,1,1,0,0,Nonulcerated diabetic foot-skin context,None
-Gse134431 DFS 031,GSE134431,Diabetic foot skin nonulcerated,Diabetes without verified current DFU,Not applicable,Foot skin,Local foot,GSM3946488,1,1,0,0,Nonulcerated diabetic foot-skin context,Possible cross context participant 31
-Gse134431 DFS 032,GSE134431,Diabetic foot skin nonulcerated,Diabetes without verified current DFU,Not applicable,Foot skin,Local foot,GSM3946489,1,1,0,0,Nonulcerated diabetic foot-skin context,None
-Gse134431 DFS 034,GSE134431,Diabetic foot skin nonulcerated,Diabetes without verified current DFU,Not applicable,Foot skin,Local foot,GSM3946490,1,1,0,0,Nonulcerated diabetic foot-skin context,None
-Gse134431 DFS 037,GSE134431,Diabetic foot skin nonulcerated,Diabetes without verified current DFU,Not applicable,Foot skin,Local foot,GSM3946491,1,1,0,0,Nonulcerated diabetic foot-skin context,None
-Gse134431 DFS 039,GSE134431,Diabetic foot skin nonulcerated,Diabetes without verified current DFU,Not applicable,Foot skin,Local foot,GSM3946492,1,1,0,0,Nonulcerated diabetic foot-skin context,None
-Gse134431 p2 001,GSE134431,DFU nonhealer,DFU present,NONHEALER,Foot skin,Local foot,GSM3946503,1,1,0,0,Healing-outcome context only,None
-Gse134431 p2 003,GSE134431,DFU nonhealer,DFU present,NONHEALER,Foot skin,Local foot,GSM3946504,1,1,0,0,Healing-outcome context only,None
-Gse134431 p2 013,GSE134431,DFU healer,DFU present,HEALER,Foot skin,Local foot,GSM3946499,1,1,0,0,Healing-outcome context only,None
-Gse134431 p2 021,GSE134431,DFU nonhealer,DFU present,NONHEALER,Foot skin,Local foot,GSM3946505,1,1,0,0,Healing-outcome context only,None
-Gse134431 um 007,GSE134431,DFU healer,DFU present,HEALER,Foot skin,Local foot,GSM3946493,1,1,0,0,Healing-outcome context only,None
-Gse134431 um 008,GSE134431,DFU healer,DFU present,HEALER,Foot skin,Local foot,GSM3946494,1,1,0,0,Healing-outcome context only,None
-Gse134431 um 015,GSE134431,DFU healer,DFU present,HEALER,Foot skin,Local foot,GSM3946495,1,1,0,0,Healing-outcome context only,None
-Gse134431 um 023,GSE134431,DFU healer,DFU present,HEALER,Foot skin,Local foot,GSM3946496,1,1,0,0,Healing-outcome context only,None
-Gse134431 um 024,GSE134431,DFU healer,DFU present,HEALER,Foot skin,Local foot,GSM3946497,1,1,0,0,Healing-outcome context only,None
-Gse134431 um 027,GSE134431,DFU nonhealer,DFU present,NONHEALER,Foot skin,Local foot,GSM3946500,1,1,0,0,Healing-outcome context only,None
-Gse134431 um 028,GSE134431,DFU nonhealer,DFU present,NONHEALER,Foot skin,Local foot,GSM3946501,1,1,0,0,Healing-outcome context only,None
-Gse134431 um 030,GSE134431,DFU healer,DFU present,HEALER,Foot skin,Local foot,GSM3946498,1,1,0,0,Healing-outcome context only,None
-Gse134431 um 031,GSE134431,DFU nonhealer,DFU present,NONHEALER,Foot skin,Local foot,GSM3946502,1,1,0,0,Healing-outcome context only,Possible cross context participant 31
+Gse134431 DFS 011,GSE134431,Diabetic foot skin nonulcerated,Diabetes without verified current DFU,Not applicable,Foot skin,Local foot,GSM3946485,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation comparator,None
+Gse134431 DFS 020,GSE134431,Diabetic foot skin nonulcerated,Diabetes without verified current DFU,Not applicable,Foot skin,Local foot,GSM3946486,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation comparator,None
+Gse134431 DFS 021,GSE134431,Diabetic foot skin nonulcerated,Diabetes without verified current DFU,Not applicable,Foot skin,Local foot,GSM3946487,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation comparator,None
+Gse134431 DFS 031,GSE134431,Diabetic foot skin nonulcerated,Diabetes without verified current DFU,Not applicable,Foot skin,Local foot,GSM3946488,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation comparator,Jointly excluded with GSM3946502 in the declared overlap-31 sensitivity; cross-context identity was not asserted
+Gse134431 DFS 032,GSE134431,Diabetic foot skin nonulcerated,Diabetes without verified current DFU,Not applicable,Foot skin,Local foot,GSM3946489,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation comparator,None
+Gse134431 DFS 034,GSE134431,Diabetic foot skin nonulcerated,Diabetes without verified current DFU,Not applicable,Foot skin,Local foot,GSM3946490,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation comparator,None
+Gse134431 DFS 037,GSE134431,Diabetic foot skin nonulcerated,Diabetes without verified current DFU,Not applicable,Foot skin,Local foot,GSM3946491,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation comparator,None
+Gse134431 DFS 039,GSE134431,Diabetic foot skin nonulcerated,Diabetes without verified current DFU,Not applicable,Foot skin,Local foot,GSM3946492,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation comparator,None
+Gse134431 p2 001,GSE134431,DFU nonhealer,DFU present,NONHEALER,Foot skin,Local foot,GSM3946503,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation case,None
+Gse134431 p2 003,GSE134431,DFU nonhealer,DFU present,NONHEALER,Foot skin,Local foot,GSM3946504,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation case,None
+Gse134431 p2 013,GSE134431,DFU healer,DFU present,HEALER,Foot skin,Local foot,GSM3946499,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation case,None
+Gse134431 p2 021,GSE134431,DFU nonhealer,DFU present,NONHEALER,Foot skin,Local foot,GSM3946505,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation case,None
+Gse134431 um 007,GSE134431,DFU healer,DFU present,HEALER,Foot skin,Local foot,GSM3946493,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation case,None
+Gse134431 um 008,GSE134431,DFU healer,DFU present,HEALER,Foot skin,Local foot,GSM3946494,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation case,None
+Gse134431 um 015,GSE134431,DFU healer,DFU present,HEALER,Foot skin,Local foot,GSM3946495,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation case,None
+Gse134431 um 023,GSE134431,DFU healer,DFU present,HEALER,Foot skin,Local foot,GSM3946496,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation case,None
+Gse134431 um 024,GSE134431,DFU healer,DFU present,HEALER,Foot skin,Local foot,GSM3946497,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation case,None
+Gse134431 um 027,GSE134431,DFU nonhealer,DFU present,NONHEALER,Foot skin,Local foot,GSM3946500,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation case,None
+Gse134431 um 028,GSE134431,DFU nonhealer,DFU present,NONHEALER,Foot skin,Local foot,GSM3946501,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation case,None
+Gse134431 um 030,GSE134431,DFU healer,DFU present,HEALER,Foot skin,Local foot,GSM3946498,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation case,None
+Gse134431 um 031,GSE134431,DFU nonhealer,DFU present,NONHEALER,Foot skin,Local foot,GSM3946502,1,1,1,0,Independent GSE134431 DFU-vs-DFS validation case,Jointly excluded with GSM3946488 in the declared overlap-31 sensitivity; cross-context identity was not asserted
 Gse143735 x201,GSE143735,Diabetes no DFU,Diabetes without verified current DFU,Not applicable,Forearm skin,Systemic forearm,GSM4273445,1,1,0,0,Systemic forearm-skin context only,None
 Gse143735 x202,GSE143735,Diabetes no DFU,Diabetes without verified current DFU,Not applicable,Forearm skin,Systemic forearm,GSM4273446,1,1,0,0,Systemic forearm-skin context only,None
 Gse143735 x203,GSE143735,Diabetes no DFU,Diabetes without verified current DFU,Not applicable,Forearm skin,Systemic forearm,GSM4273447,1,1,0,0,Systemic forearm-skin context only,None

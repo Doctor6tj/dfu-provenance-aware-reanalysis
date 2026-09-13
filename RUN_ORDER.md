@@ -4,7 +4,7 @@ Run commands from the repository root. Use a new output directory for every run;
 
 ## 1. Provenance audit and metadata adjudication
 
-The promoted provenance entry point implements the exact-object overlap pilot. It does not promote its unimplemented `full` mode.
+The promoted provenance entry point implements the exact-object overlap pilot.
 
 ```bash
 python 04_code/Python/m01_provenance_audit.py \
@@ -25,7 +25,7 @@ python 04_code/Python/m01_extract_gse165816_participant_map.py \
   outputs/gse165816_supplement_participant_map_summary.json
 ```
 
-The accepted adjudicated interfaces are included under `06_locked_results/modules/M01_PROVENANCE_AUDIT`. They are the inputs to M02. The remaining-dataset audit can be reconstructed with `m01_remaining_dataset_audit.py` after obtaining the four GEO family archives listed in `DATA_ACCESS.md`.
+The accepted adjudicated interfaces under `06_locked_results/modules/M01_PROVENANCE_AUDIT` are the inputs to M02. The remaining-dataset audit can be reconstructed with `m01_remaining_dataset_audit.py` after obtaining the four GEO family archives listed in `DATA_ACCESS.md`.
 
 ## 2. Cohort harmonization
 
@@ -74,9 +74,9 @@ Rscript --vanilla 04_code/R/m04_run_naive_vs_aware_sensitivity_v1.R \
   outputs/M04_naive_vs_aware
 ```
 
-## 5. Robustness synthesis from accepted upstream results
+## 5. Historical single-study robustness synthesis
 
-This is the fastest scientific rerun and does not reconstruct expression matrices.
+This step reproduces the pre-M09 evidence-boundary object from accepted GSE80178 results. It is retained for release history and is not the current two-study robustness result.
 
 ```bash
 python 04_code/Python/m05_run_robustness_synthesis_v1.py \
@@ -84,7 +84,20 @@ python 04_code/Python/m05_run_robustness_synthesis_v1.py \
   outputs/M05_robustness
 ```
 
-## 6. Supporting GSE165816 single-cell analysis
+## 6. GSE134431 independent DFU-versus-DFS validation
+
+Download the official RPKM workbook and verify the location and SHA-256 documented in `DATA_ACCESS.md`. The command below reproduces the 13-versus-8 primary analysis, the joint overlap-31 exclusion sensitivity (GSM3946488 and GSM3946502), and the effect-level comparison with accepted GSE80178 DFU-versus-DFS results.
+
+```bash
+Rscript --vanilla validation/GSE134431_DFU_vs_DFS/code/analyze_gse134431_dfu_vs_dfs.R \
+  . \
+  validation/GSE134431_DFU_vs_DFS/config/analysis_parameters.json \
+  outputs/GSE134431_DFU_vs_DFS
+```
+
+The script does not use GSE80178 DFU-versus-NFS results and does not perform pathway enrichment.
+
+## 7. Supporting GSE165816 single-cell analysis
 
 Convert the 14 public count matrices to the recorded sparse representation:
 
@@ -107,74 +120,14 @@ Rscript --vanilla 04_code/R/m07_run_full_core_analysis_v1.R \
   outputs/M07_single_cell
 ```
 
-## 7. Result figures, Figure 1, and supplementary tables
+## 8. Scientific Reports v2.0 figures and supplementary tables
 
-Figures 2-4 and S1 are rebuilt from accepted compact source data:
-
-```bash
-python 04_code/Python/export_result_figures.py \
-  --project-root . \
-  --staging-dir outputs/result_figures_staging \
-  --output-dir outputs/result_figures
-
-python 04_code/Python/finalize_result_figure_exports.py \
-  --source-dir outputs/result_figures \
-  --output-dir outputs/result_figures_final
-```
-
-The recorded Figure S1 PDF exporter uses the Windows Arial device. On other systems, inspect or reuse the included author-approved `figures/FigureS1.png` and `figures/FigureS1.pdf`.
-
-To rebuild the study-design Figure 1, first create a candidate and then export the author-approved layout. Inkscape must be installed and its executable supplied explicitly:
+Figures 2 and S1 are unchanged from the prior release and can be rebuilt with the existing figure exporters. The current Figures 1, 3, and 4 are assembled from accepted source data without rerunning expression models:
 
 ```bash
-python 04_code/Python/build_figure1.py \
-  --project-root . \
-  --output-dir outputs/Figure1_candidate \
-  --inkscape /path/to/inkscape
-
-python 04_code/Python/export_figure1.py \
-  --project-root . \
-  --candidate-dir outputs/Figure1_candidate \
-  --output-dir outputs/Figure1_final \
-  --inkscape /path/to/inkscape \
-  --author-visual-lock APPROVED
+python 04_code/Python/build_scientific_reports_v2_figures.py \
+  --repository-root . \
+  --output-dir outputs/scientific_reports_v2_figures
 ```
 
-Apply the G15 interpretation corrections after the base figure export. These steps do not rerun expression analyses:
-
-```bash
-python 04_code/Python/g15_revise_figure1_scientific_boundaries_v1.py \
-  --project-root . \
-  --output-dir outputs/Figure1_G15 \
-  --inkscape /path/to/inkscape \
-  --stage final
-
-python 04_code/Python/g15_revise_figure4_estimability_v1.py \
-  --project-root . \
-  --output-dir outputs/Figure4_G15 \
-  --stage final
-```
-
-Apply the G15 interpretation corrections after the base figure export. These steps do not rerun expression analyses:
-
-```bash
-python 04_code/Python/g15_revise_figure1_scientific_boundaries_v1.py \
-  --project-root . \
-  --output-dir outputs/Figure1_G15 \
-  --inkscape /path/to/inkscape \
-  --stage final
-
-python 04_code/Python/g15_revise_figure4_estimability_v1.py \
-  --project-root . \
-  --output-dir outputs/Figure4_G15 \
-  --stage final
-```
-
-Supplementary tables can be rebuilt without raw-expression analysis:
-
-```bash
-python 04_code/Python/prepare_supplementary_tables.py \
-  --project-root . \
-  --output-dir outputs/supplementary_tables
-```
-
+The current S5 table is `supplementary_tables/Supplementary_Table_S5_GSE134431_Cross_Study_Robustness_v2.0.csv.gz`. Historical S1-S4 tables remain in place; their M09-affected rows were updated directly from accepted interfaces. No post-hoc pathway table is generated.

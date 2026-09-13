@@ -1,0 +1,671 @@
+{
+  "schema_version": "1.0",
+  "release": "Scientific Reports v2.0",
+  "outcome": "OK",
+  "ready_to_push_github": true,
+  "analysis_rerun_performed": false,
+  "checks": [
+    {
+      "name": "required_v2_files_present",
+      "ok": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "name": "working_tree_has_only_file_changes",
+      "ok": true,
+      "detail": {
+        "changed_or_added": [
+          "03_data/metadata/SOURCE_FILE_MANIFEST.csv",
+          "04_code/Python/build_scientific_reports_v2_figures.py",
+          "04_code/Python/figure1_scientific_reports_v2.py",
+          "04_code/Python/figure3_scientific_reports_v2.py",
+          "04_code/Python/figure4_scientific_reports_v2.py",
+          "04_code/configs/Figure1_layout_spec_scientific_reports_v2.json",
+          "06_locked_results/README.md",
+          "07_manuscript/README.md",
+          "DATA_ACCESS.md",
+          "GITHUB_SYNC_MANIFEST_v2.0.csv",
+          "GITHUB_SYNC_REPORT_v2.0.md",
+          "MANUSCRIPT_CODE_MAP.csv",
+          "README.md",
+          "RUN_ORDER.md",
+          "figures/Figure_1_Study_Design_v2.0.pdf",
+          "figures/Figure_1_Study_Design_v2.0.svg",
+          "figures/Figure_1_Study_Design_v2.0_600dpi.png",
+          "figures/Figure_1_legend_v2.0.txt",
+          "figures/Figure_3_Provenance_and_Sensitivity_v2.0.pdf",
+          "figures/Figure_3_Provenance_and_Sensitivity_v2.0_600dpi.png",
+          "figures/Figure_3_legend_v2.0.txt",
+          "figures/Figure_4_Cross_Study_Robustness_v2.0.pdf",
+          "figures/Figure_4_Cross_Study_Robustness_v2.0_600dpi.png",
+          "figures/Figure_4_legend_v2.0.txt",
+          "figures/README_CURRENT_FIGURES.md",
+          "provenance/GITHUB_SYNC_QC_v2.0.json",
+          "provenance/PUBLIC_RELEASE_TRANSFORMATIONS.md",
+          "provenance/build_github_sync_inventory_v2_0.py",
+          "provenance/provenance_gap_register.csv",
+          "provenance/validate_github_sync_v2_0.py",
+          "provenance/validate_public_release.py",
+          "requirements-r.txt",
+          "supplementary_tables/README.md",
+          "supplementary_tables/Supplementary_Table_S2_Participant_Sample_Interface_v01.csv",
+          "supplementary_tables/Supplementary_Table_S3_Dataset_Roles_and_Comparability_v01.csv",
+          "supplementary_tables/Supplementary_Table_S4_Comparator_Compatibility_v01.csv",
+          "supplementary_tables/Supplementary_Table_S5_GSE134431_Cross_Study_Robustness_v2.0.csv.gz",
+          "supplementary_tables/Table1_Cohort_Provenance_v01.csv",
+          "supplementary_tables/Table1_dataset_role_transform_manifest_v01.csv",
+          "validation/GSE134431_DFU_vs_DFS/CODE_PROVENANCE.md",
+          "validation/GSE134431_DFU_vs_DFS/README.md",
+          "validation/GSE134431_DFU_vs_DFS/code/analyze_gse134431_dfu_vs_dfs.R",
+          "validation/GSE134431_DFU_vs_DFS/config/analysis_parameters.json",
+          "validation/GSE134431_DFU_vs_DFS/config/sample_manifest.csv",
+          "validation/GSE134431_DFU_vs_DFS/reference/gse80178_dfu_vs_dfs_gene_effects.tsv.gz",
+          "validation/GSE134431_DFU_vs_DFS/results/analysis_summary.json",
+          "validation/GSE134431_DFU_vs_DFS/results/cross_study_direction_summary.csv",
+          "validation/GSE134431_DFU_vs_DFS/results/gse134431_gene_effects_overlap31_sensitivity.csv.gz",
+          "validation/GSE134431_DFU_vs_DFS/results/gse134431_gene_effects_primary.csv.gz",
+          "validation/GSE134431_DFU_vs_DFS/results/overlap31_sensitivity_summary.csv",
+          "validation/GSE134431_DFU_vs_DFS/results/pathway_robustness_summary.csv"
+        ]
+      }
+    },
+    {
+      "name": "git_diff_whitespace_check",
+      "ok": true,
+      "detail": "warning: in the working copy of 'figures/Figure_4_legend_v2.0.txt', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'supplementary_tables/README.md', LF will be replaced by CRLF the next time Git touches it"
+    },
+    {
+      "name": "python_syntax",
+      "ok": true,
+      "detail": "all Python files parsed"
+    },
+    {
+      "name": "public_m09_r_syntax",
+      "ok": true,
+      "detail": "During startup - Warning messages:\n1: Setting LC_COLLATE=C.UTF-8 failed \n2: Setting LC_CTYPE=C.UTF-8 failed \n3: Setting LC_MONETARY=C.UTF-8 failed \n4: Setting LC_TIME=C.UTF-8 failed"
+    },
+    {
+      "name": "machine_readable_file_parsing",
+      "ok": true,
+      "detail": "JSON, CSV, CSV.GZ, and SVG files parsed"
+    },
+    {
+      "name": "m09_parameter_contract",
+      "ok": true,
+      "detail": {
+        "primary": {
+          "n": 21,
+          "DFU": 13,
+          "DFS": 8
+        },
+        "overlap31_sensitivity": {
+          "n": 19,
+          "DFU": 12,
+          "DFS": 7,
+          "excluded_gsm": [
+            "GSM3946488",
+            "GSM3946502"
+          ]
+        }
+      }
+    },
+    {
+      "name": "m09_sample_manifest",
+      "ok": true,
+      "detail": {
+        "rows": 21,
+        "groups": {
+          "DFS": 8,
+          "DFU": 13
+        },
+        "excluded": [
+          "GSM3946488",
+          "GSM3946502"
+        ],
+        "sha256": "e5fdff3532d784a897df8c672f4c66f7a4622c959b69ea5f1b754b31a8d1ce5c"
+      }
+    },
+    {
+      "name": "gse80178_reference_identity",
+      "ok": true,
+      "detail": {
+        "sha256": "1c4771067c264404ada1ffdb4506e81df67296ddb21adc81d5e91ceee8eb7525"
+      }
+    },
+    {
+      "name": "m09_gene_result_counts",
+      "ok": true,
+      "detail": {
+        "primary_rows": 26107,
+        "primary_significant": 4976,
+        "sensitivity_rows": 26107,
+        "sensitivity_significant": 4995
+      }
+    },
+    {
+      "name": "supplementary_table_s5_counts",
+      "ok": true,
+      "detail": {
+        "rows": 17986,
+        "gse80178_significant": 0,
+        "gse134431_significant": 3828,
+        "robust": 0
+      }
+    },
+    {
+      "name": "m09_summary_boundary",
+      "ok": true,
+      "detail": {
+        "schema_version": "1.0",
+        "analysis": "GSE134431 independent DFU-versus-DFS validation",
+        "cohort": {
+          "primary": {
+            "n": 21,
+            "DFU": 13,
+            "DFS": 8
+          },
+          "overlap31_sensitivity": {
+            "n": 19,
+            "DFU": 12,
+            "DFS": 7,
+            "excluded_gsm": [
+              "GSM3946488",
+              "GSM3946502"
+            ]
+          }
+        },
+        "differential_expression": {
+          "primary_gene_BH_FDR_lt_0_05": 4976,
+          "sensitivity_gene_BH_FDR_lt_0_05": 4995,
+          "fdr_threshold": 0.05,
+          "fold_change_threshold": null
+        },
+        "cross_study": {
+          "comparison": "GSE80178 DFU-versus-DFS and GSE134431 DFU-versus-DFS",
+          "common_entrez_genes": 17986,
+          "same_nonzero_direction_fraction": 0.4601187703772706,
+          "pearson_logFC": -0.012110591059087714,
+          "spearman_logFC": -0.011485311533058255,
+          "gse80178_primary_BH_FDR_lt_0_05_in_common_space": 0,
+          "gse134431_primary_BH_FDR_lt_0_05_in_common_space": 3828,
+          "robust_gene_count": 0,
+          "raw_expression_pooling": false,
+          "meta_analysis": false,
+          "dfu_vs_nfs_used": false
+        },
+        "pathway": {
+          "robustness": "not estimable without a prospectively specified pathway collection",
+          "enrichment_performed": false
+        },
+        "interpretation": "GSE134431 adds an independent DFU-versus-DFS cohort, but no gene meets the unchanged two-study robustness rule. This valid null robustness result is not evidence of biological absence."
+      }
+    },
+    {
+      "name": "m09_affected_supplementary_rows",
+      "ok": true,
+      "detail": {
+        "s2_gse134431_rows": 21
+      }
+    },
+    {
+      "name": "v2_figure_file_integrity",
+      "ok": true,
+      "detail": [
+        {
+          "path": "figures/Figure_1_Study_Design_v2.0_600dpi.png",
+          "ok": true,
+          "pixels": [
+            4252,
+            3760
+          ],
+          "sha256": "d6f00288c285e562902c3685180b0ca05e1ec631343fffba49dac0b0d70f0f40"
+        },
+        {
+          "path": "figures/Figure_3_Provenance_and_Sensitivity_v2.0_600dpi.png",
+          "ok": true,
+          "pixels": [
+            4252,
+            2362
+          ],
+          "sha256": "be707fbf3c582023b092c459052700c5eca10d9deb335a73b105d1802229cf80"
+        },
+        {
+          "path": "figures/Figure_4_Cross_Study_Robustness_v2.0_600dpi.png",
+          "ok": true,
+          "pixels": [
+            4252,
+            2551
+          ],
+          "sha256": "d2fe0fa307a0ef9352de6cf62c6c0685b630a3e0f82ba258b29f134b1c472f89"
+        },
+        {
+          "path": "figures/Figure_1_Study_Design_v2.0.pdf",
+          "ok": true,
+          "bytes": 44720,
+          "exact_hash_required": false
+        },
+        {
+          "path": "figures/Figure_3_Provenance_and_Sensitivity_v2.0.pdf",
+          "ok": true,
+          "bytes": 55012,
+          "exact_hash_required": true
+        },
+        {
+          "path": "figures/Figure_4_Cross_Study_Robustness_v2.0.pdf",
+          "ok": true,
+          "bytes": 215451,
+          "exact_hash_required": false
+        },
+        {
+          "path": "figures/Figure_3_legend_v2.0.txt",
+          "ok": true,
+          "sha256": "319dfb09bdb1b2d2adf6e3cb2fba2a2f1ff7a6efb0942d4af3d710bfd09670f8"
+        }
+      ]
+    },
+    {
+      "name": "v2_figure_reproduction",
+      "ok": true,
+      "detail": {
+        "Figure_1_Study_Design_v2.0_600dpi.png": {
+          "created": true,
+          "sha256_matches": true
+        },
+        "Figure_3_Provenance_and_Sensitivity_v2.0_600dpi.png": {
+          "created": true,
+          "sha256_matches": true
+        },
+        "Figure_4_Cross_Study_Robustness_v2.0_600dpi.png": {
+          "created": true,
+          "sha256_matches": true
+        },
+        "Figure_1_legend_v2.0.txt": {
+          "created": true,
+          "sha256_matches": true
+        },
+        "Figure_3_legend_v2.0.txt": {
+          "created": true,
+          "sha256_matches": true
+        },
+        "Figure_4_legend_v2.0.txt": {
+          "created": true,
+          "sha256_matches": true
+        },
+        "Figure_3_Provenance_and_Sensitivity_v2.0.pdf": {
+          "created": true,
+          "sha256_matches": true,
+          "render_pixels": [
+            2126,
+            1182
+          ],
+          "reproduced_render_pixels": [
+            2126,
+            1182
+          ]
+        },
+        "returncode": 0
+      }
+    },
+    {
+      "name": "unaffected_figures_unchanged",
+      "ok": true,
+      "detail": {
+        "unexpected_changes": []
+      }
+    },
+    {
+      "name": "prior_figure3_retained_unchanged",
+      "ok": true,
+      "detail": {
+        "unexpected_changes": []
+      }
+    },
+    {
+      "name": "manuscript_code_map_v2_entries",
+      "ok": true,
+      "detail": [
+        {
+          "path": "validation/GSE134431_DFU_vs_DFS/code/analyze_gse134431_dfu_vs_dfs.R",
+          "mapped": true,
+          "observed": "960866d60b9009240ca84ff307b018d032acce4bdf4d7a8348deaf113663198a",
+          "recorded": "960866d60b9009240ca84ff307b018d032acce4bdf4d7a8348deaf113663198a"
+        },
+        {
+          "path": "04_code/Python/build_scientific_reports_v2_figures.py",
+          "mapped": true,
+          "observed": "60a2a46a895c3fbe19537b9061b2a4c4c9d5196ef1e67104532a89a9161fe1f4",
+          "recorded": "60a2a46a895c3fbe19537b9061b2a4c4c9d5196ef1e67104532a89a9161fe1f4"
+        },
+        {
+          "path": "04_code/Python/figure1_scientific_reports_v2.py",
+          "mapped": true,
+          "observed": "9b5531eaf7d58401b26b8e1d19980bf164bb45683c6c77389fa1e05a19b44888",
+          "recorded": "9b5531eaf7d58401b26b8e1d19980bf164bb45683c6c77389fa1e05a19b44888"
+        },
+        {
+          "path": "04_code/Python/figure3_scientific_reports_v2.py",
+          "mapped": true,
+          "observed": "b50e601bfe75a7aa2fc3bf1f1b2fc94ed63b64b06548bf3185663d5198206663",
+          "recorded": "b50e601bfe75a7aa2fc3bf1f1b2fc94ed63b64b06548bf3185663d5198206663"
+        },
+        {
+          "path": "04_code/Python/figure4_scientific_reports_v2.py",
+          "mapped": true,
+          "observed": "39e0c9328805c066718fbbccf03a53773db5489c07e037f602d22f6adbaf4b6a",
+          "recorded": "39e0c9328805c066718fbbccf03a53773db5489c07e037f602d22f6adbaf4b6a"
+        }
+      ]
+    },
+    {
+      "name": "full_manuscript_code_map",
+      "ok": true,
+      "detail": {
+        "mapped_rows": 41,
+        "errors": []
+      }
+    },
+    {
+      "name": "existing_public_release_validator",
+      "ok": true,
+      "detail": {
+        "returncode": 0,
+        "status": "PASS",
+        "checks": 10
+      }
+    },
+    {
+      "name": "repository_privacy_scan",
+      "ok": true,
+      "detail": "no local paths, local username, or email addresses detected"
+    },
+    {
+      "name": "m09_public_naming_and_status_scan",
+      "ok": true,
+      "detail": "no internal status words, private-style filenames, local paths, or local username detected"
+    },
+    {
+      "name": "current_facing_old_conclusion_scan",
+      "ok": true,
+      "detail": "no superseded one-study conclusion in current-facing files"
+    },
+    {
+      "name": "github_file_size_limit",
+      "ok": true,
+      "detail": {
+        "largest_file": {
+          "path": "06_locked_results/modules/M05_ROBUSTNESS_SYNTHESIS/v1/accepted_candidate/M05_gene_robustness_adjudication.tsv.gz",
+          "bytes": 2455942
+        },
+        "over_limit": []
+      }
+    },
+    {
+      "name": "private_project_scientific_files_unchanged",
+      "ok": true,
+      "detail": [
+        {
+          "path": "06_locked_results/modules/M03_WITHIN_STUDY_EFFECTS/v1/M03_RESULT_LOCK_v1.json",
+          "exists": true,
+          "expected_sha256": "4c73b8082bd7e38f5e65b71d661b6de04122d1507fb098eaab64305880822dfa",
+          "observed_sha256": "4c73b8082bd7e38f5e65b71d661b6de04122d1507fb098eaab64305880822dfa"
+        },
+        {
+          "path": "06_locked_results/modules/M05_ROBUSTNESS_SYNTHESIS/v1/M05_RESULT_LOCK_v1.json",
+          "exists": true,
+          "expected_sha256": "0aad088f5847a6fb9f8e92a59bde890ec9adaebbbb359cfaff5a56626eb5d450",
+          "observed_sha256": "0aad088f5847a6fb9f8e92a59bde890ec9adaebbbb359cfaff5a56626eb5d450"
+        },
+        {
+          "path": "06_locked_results/modules/M09_GSE134431_DFU_DFS_VALIDATION/v1/M09_RESULT_LOCK_v1.json",
+          "exists": true,
+          "expected_sha256": "0bee497d174272b3a0e8a68a1d5e6a4bf627b8a4f16c90f4f9ec511dde9703ad",
+          "observed_sha256": "0bee497d174272b3a0e8a68a1d5e6a4bf627b8a4f16c90f4f9ec511dde9703ad"
+        },
+        {
+          "path": "09_release_and_submission/journal_submission/BMC_MEDICAL_RESEARCH_METHODOLOGY_DFU_v1.3_FINAL_20260828/Manuscript.docx",
+          "exists": true,
+          "expected_sha256": "cd37188ccc48348e1322004fa54f3083f3461318463fa9c194aced3f66d06bd9",
+          "observed_sha256": "cd37188ccc48348e1322004fa54f3083f3461318463fa9c194aced3f66d06bd9"
+        }
+      ]
+    },
+    {
+      "name": "public_results_match_accepted_m09_outputs",
+      "ok": true,
+      "detail": {
+        "primary_byte_equivalent_after_decompression": true,
+        "sensitivity_byte_equivalent_after_decompression": true,
+        "s5_rows_equivalent_after_header_rename": true
+      }
+    }
+  ],
+  "repository_scan": {
+    "privacy_sensitive_findings": [],
+    "m09_public_interface_findings": [],
+    "current_facing_stale_conclusion_findings": [],
+    "historical_prior_release_conclusion_findings": [
+      {
+        "path": "04_code/parameter_manifests/M05_ROBUSTNESS_SYNTHESIS_parameters_v1.json",
+        "line": 51,
+        "phrase": "only one independent compatible core study"
+      },
+      {
+        "path": "04_code/Python/build_figure1.py",
+        "line": 456,
+        "phrase": "Only one independent compatible core bulk study"
+      },
+      {
+        "path": "04_code/Python/build_figure1.py",
+        "line": 456,
+        "phrase": "GSE134431, GSE143735, and GSE199939 remained outside the quantitative core"
+      },
+      {
+        "path": "04_code/Python/build_figure1.py",
+        "line": 156,
+        "phrase": "DEFERRED_VALUE_ADD_M06"
+      },
+      {
+        "path": "04_code/Python/g15_revise_figure1_scientific_boundaries_v1.py",
+        "line": 146,
+        "phrase": "Only one independent compatible core bulk study"
+      },
+      {
+        "path": "04_code/Python/m05_run_robustness_synthesis_v1.py",
+        "line": 465,
+        "phrase": "only one independent compatible core study"
+      },
+      {
+        "path": "06_locked_results/modules/M05_ROBUSTNESS_SYNTHESIS/v1/M05_RESULT_LOCK_v1.json",
+        "line": 46,
+        "phrase": "only one independent compatible core study"
+      },
+      {
+        "path": "07_manuscript/control_manifests/G7_MANUSCRIPT_CONTROL_v1_20260826/claim_evidence_map.csv",
+        "line": 4,
+        "phrase": "only one independent compatible core study"
+      },
+      {
+        "path": "07_manuscript/control_manifests/G7_MANUSCRIPT_CONTROL_v1_20260826/dataset_role_transform_manifest.csv",
+        "line": 4,
+        "phrase": "DEFERRED_VALUE_ADD_M06"
+      },
+      {
+        "path": "07_manuscript/control_manifests/G7_MANUSCRIPT_CONTROL_v1_20260826/dataset_role_transform_manifest.csv",
+        "line": 4,
+        "phrase": "M06 uncontracted"
+      },
+      {
+        "path": "07_manuscript/figures/Figure1_workflow/deliveries/v02_visual_candidate_20260826_attempt03/Figure1_legend_v02.md",
+        "line": 1,
+        "phrase": "Only one independent compatible core bulk study"
+      },
+      {
+        "path": "07_manuscript/figures/Figure1_workflow/deliveries/v02_visual_candidate_20260826_attempt03/Figure1_legend_v02.md",
+        "line": 1,
+        "phrase": "GSE134431, GSE143735, and GSE199939 remained outside the quantitative core"
+      },
+      {
+        "path": "07_manuscript/figures/Figure1_workflow/deliveries/v02_visual_candidate_20260826_attempt03/qc/Figure1_candidate_build_QC_v02.json",
+        "line": 17,
+        "phrase": "DEFERRED_VALUE_ADD_M06"
+      },
+      {
+        "path": "figures/Figure1_legend_G15_v03.txt",
+        "line": 1,
+        "phrase": "Only one independent compatible core bulk study"
+      },
+      {
+        "path": "figures/Figure1_legend_G15_v03.txt",
+        "line": 1,
+        "phrase": "GSE134431, GSE143735, and GSE199939 remained outside the quantitative core"
+      },
+      {
+        "path": "figures/Figure1_legend_v02_final.txt",
+        "line": 1,
+        "phrase": "Only one independent compatible core bulk study"
+      },
+      {
+        "path": "figures/Figure1_legend_v02_final.txt",
+        "line": 1,
+        "phrase": "GSE134431 and GSE143735 remained context only"
+      }
+    ],
+    "historical_internal_status_term_files": [
+      {
+        "path": "04_code/Python/build_figure1.py",
+        "occurrences": 2
+      },
+      {
+        "path": "04_code/Python/export_figure1.py",
+        "occurrences": 2
+      },
+      {
+        "path": "04_code/Python/export_result_figures_base.py",
+        "occurrences": 1
+      },
+      {
+        "path": "04_code/Python/figure23_builders.py",
+        "occurrences": 5
+      },
+      {
+        "path": "04_code/Python/m01_extract_gse165816_participant_map.py",
+        "occurrences": 2
+      },
+      {
+        "path": "04_code/Python/m01_metadata_adjudication.py",
+        "occurrences": 6
+      },
+      {
+        "path": "04_code/Python/m01_provenance_audit.py",
+        "occurrences": 3
+      },
+      {
+        "path": "04_code/Python/m01_remaining_dataset_audit.py",
+        "occurrences": 2
+      },
+      {
+        "path": "04_code/Python/m02_build_cohort_harmonization_interfaces.py",
+        "occurrences": 3
+      },
+      {
+        "path": "04_code/Python/m05_run_robustness_synthesis_v1.py",
+        "occurrences": 4
+      },
+      {
+        "path": "04_code/Python/prepare_supplementary_tables.py",
+        "occurrences": 2
+      },
+      {
+        "path": "04_code/Python/result_figure_builders.py",
+        "occurrences": 6
+      },
+      {
+        "path": "04_code/Python/result_figure_layout.py",
+        "occurrences": 2
+      },
+      {
+        "path": "04_code/Python/validate_panel_headers.py",
+        "occurrences": 2
+      },
+      {
+        "path": "04_code/R/build_figureS1.R",
+        "occurrences": 5
+      },
+      {
+        "path": "04_code/R/export_figureS1.R",
+        "occurrences": 1
+      },
+      {
+        "path": "04_code/R/m07_run_full_core_analysis_v1.R",
+        "occurrences": 1
+      },
+      {
+        "path": "04_code/vendor/figure_skills/sq3_v2.3-beta.1/R/layout_contracts_v2_3.R",
+        "occurrences": 2
+      },
+      {
+        "path": "04_code/vendor/figure_skills/sq3_v2.3-beta.1/tools/validate_layout_contract.py",
+        "occurrences": 4
+      },
+      {
+        "path": "06_locked_results/modules/M01_PROVENANCE_AUDIT/v1_metadata_adjudication/dataset_relationship_decision.json",
+        "occurrences": 1
+      },
+      {
+        "path": "07_manuscript/control_manifests/G7_MANUSCRIPT_CONTROL_v1_20260826/dataset_role_transform_manifest.csv",
+        "occurrences": 2
+      },
+      {
+        "path": "07_manuscript/control_manifests/G7_MANUSCRIPT_CONTROL_v1_20260826/result_fact_ledger.csv",
+        "occurrences": 15
+      },
+      {
+        "path": "07_manuscript/figures/Figure1_workflow/deliveries/v02_visual_candidate_20260826_attempt03/qc/Figure1_candidate_build_QC_v02.json",
+        "occurrences": 1
+      },
+      {
+        "path": "07_manuscript/figures/Figure1_workflow/deliveries/v02_visual_candidate_20260826_attempt03/qc/Figure1_manual_visual_QC_v02.json",
+        "occurrences": 17
+      },
+      {
+        "path": "08_qc/M03_V3_FINAL_DOD_AND_STATE_QC_20260825.json",
+        "occurrences": 26
+      },
+      {
+        "path": "08_qc/M04_FINAL_DOD_AND_STATE_QC_v2_20260825.json",
+        "occurrences": 3
+      },
+      {
+        "path": "provenance/M01_PARTICIPANT_MAP_EQUIVALENCE_QC.json",
+        "occurrences": 1
+      },
+      {
+        "path": "provenance/RELEASE_QC.json",
+        "occurrences": 11
+      },
+      {
+        "path": "provenance/SUPPLEMENTARY_TABLE_REBUILD_QC.json",
+        "occurrences": 1
+      },
+      {
+        "path": "provenance/validate_github_sync_v2_0.py",
+        "occurrences": 6
+      },
+      {
+        "path": "provenance/validate_public_release.py",
+        "occurrences": 4
+      },
+      {
+        "path": "supplementary_tables/Table1_dataset_role_transform_manifest_v01.csv",
+        "occurrences": 2
+      }
+    ],
+    "largest_file": {
+      "path": "06_locked_results/modules/M05_ROBUSTNESS_SYNTHESIS/v1/accepted_candidate/M05_gene_robustness_adjudication.tsv.gz",
+      "bytes": 2455942
+    },
+    "files_over_50_mib": []
+  }
+}

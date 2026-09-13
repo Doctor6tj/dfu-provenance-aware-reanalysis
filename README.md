@@ -1,6 +1,6 @@
 # How sample provenance, comparator choice, and inferential units alter conclusions from public diabetic foot ulcer transcriptomics
 
-This repository contains the analysis code, provenance tables, participant/sample interface, figure sources, and machine-readable results for an empirical methodological reanalysis of six public diabetic foot ulcer and related skin transcriptomic series.
+This repository contains the analysis code, provenance tables, participant/sample interfaces, figure sources, and machine-readable results for the Scientific Reports v2.0 version of an empirical methodological reanalysis of six public diabetic foot ulcer (DFU) and related skin transcriptomic series.
 
 The study evaluates how three upstream analytical decisions change the apparent evidence base:
 
@@ -10,27 +10,29 @@ The study evaluates how three upstream analytical decisions change the apparent 
 
 ## Main interpretive boundary
 
-Six GSE68183 control profiles were exact complete-byte SHA-256 matches to six GSE80178 control profiles and therefore did not constitute an independent validation dataset. In the primary all-12 GSE80178 analyses, no gene passed Benjamini-Hochberg FDR 0.05. Threshold-crossing genes appeared only in the targeted n=11 single-profile exclusion sensitivity analysis and were retained as sensitivity findings.
+Six GSE68183 control profiles were exact complete-byte SHA-256 matches to six GSE80178 control profiles and therefore did not constitute an independent validation dataset. In the primary all-12 GSE80178 analyses, no gene passed Benjamini-Hochberg (BH) FDR 0.05. Threshold-crossing genes appeared only in the targeted n=11 single-profile exclusion sensitivity analysis and were retained as sensitivity findings.
 
-After provenance and biological-compatibility screening, only one independent compatible core bulk study remained. Consequently, cross-study gene and pathway robustness were **not estimable**; this is not a finding that 0 of 18,865 genes were biologically reproducible. The 18,865 genes are the within-study tested universe.
+GSE134431 provides a second independent, compatible bulk DFU-versus-diabetic foot skin (DFS) comparison. Its primary cohort contains 13 DFU and 8 DFS samples; the declared overlap-31 sensitivity simultaneously excludes GSM3946488 and GSM3946502, leaving 12 DFU and 7 DFS samples. The GSE134431 primary analysis identified 4,976 genes at BH FDR below 0.05.
 
-In the supporting participant-level single-cell analysis, 14 foot-skin libraries from 11 participants yielded 65,624 eligible gene-by-cell-type tests. No association passed the global Benjamini-Hochberg correction (minimum global FDR 0.309). This analysis provides healing-outcome context and is not an independent replication of the bulk ulcer-versus-intact-skin contrasts.
+The accepted GSE80178 and GSE134431 DFU-versus-DFS effects shared 17,986 unambiguously mapped Entrez genes. Under the unchanged two-study robustness rule, no gene met all requirements (cross-study robust genes = 0). Pathway robustness was not estimated, and no post-hoc pathway collection selection or enrichment was performed. GSE80178 DFU-versus-nondiabetic foot skin (NFS) remains a separate estimand and was not mixed with GSE134431.
+
+In the supporting participant-level single-cell analysis, 14 foot-skin libraries from 11 participants yielded 65,624 eligible gene-by-cell-type tests. No association passed the global BH correction (minimum global FDR 0.309). This analysis provides healing-outcome context and is not an independent replication of the bulk ulcer-versus-intact-skin contrasts.
 
 ## Evidence-status conventions
 
-- **Within-study association:** evaluated in the all-sample GSE80178 contrasts.
-- **Sensitivity evidence:** results dependent on the targeted GSM2114233 exclusion or pooled DFS/NFS comparator.
+- **Within-study association:** evaluated separately within GSE80178 and GSE134431.
+- **Sensitivity evidence:** results dependent on the targeted GSE80178 GSM2114233 exclusion, the GSE80178 pooled DFS/NFS comparator, or the declared GSE134431 overlap-31 joint exclusion.
+- **Cross-study robustness:** requires GSE80178 and GSE134431 primary BH FDR below 0.05, the same nonzero primary log-fold-change sign, and preservation of that GSE134431 direction in the overlap-31 sensitivity.
 - **Supporting context:** participant-level GSE165816 healing-outcome analysis.
-- **Cross-study robustness:** requires at least two independent studies with compatible tissues, comparators, and inferential units; this requirement was not met in the included bulk evidence.
-- **Not estimable:** the required design structure was absent. This term must not be replaced by a zero-result count.
+- **Pathway robustness not estimated:** no prospectively specified pathway collection was available for this comparison; no post-hoc enrichment was performed.
 
 ## Dataset roles
 
 | GEO series | Role in this release | Quantitative boundary |
 |---|---|---|
 | GSE68183 | Provenance-alias source only | Its six control objects duplicate six GSE80178 controls and are never counted as independent validation |
-| GSE80178 | Core within-study bulk analysis | DFU versus diabetic intact-foot skin and DFU versus nondiabetic intact-foot skin are modeled separately |
-| GSE134431 | Healing-related context | Not quantitatively combined with the core contrast |
+| GSE80178 | Core within-study bulk analysis and first DFU-versus-DFS study | DFU versus DFS and DFU versus NFS are modeled separately |
+| GSE134431 | Independent bulk DFU-versus-DFS validation | 13 DFU versus 8 DFS primary analysis; 12 versus 7 overlap-31 sensitivity; effect-level comparison only, with no raw-expression pooling |
 | GSE143735 | Systemic intact-skin context | Forearm skin is not treated as a local DFU comparator |
 | GSE199939 | Context only | Excluded from the quantitative core because specimen-level ulcer status was unresolved |
 | GSE165816 | Supporting participant-level single-cell analysis | Fourteen foot-skin libraries from 11 participants; healer versus nonhealer is not a replication of the bulk contrast |
@@ -39,31 +41,32 @@ In the supporting participant-level single-cell analysis, 14 foot-skin libraries
 
 - `04_code/Python` and `04_code/R`: curated scientific entry points and required helpers.
 - `04_code/configs` and `04_code/parameter_manifests`: archived sample, comparator, and model settings.
-- `04_code/environments`: captured package versions from the accepted runs.
-- `06_locked_results`: accepted interfaces and source data needed for downstream reproduction.
-- `figures`: author-approved final PNG/PDF figure files and plain-text legends.
-- `supplementary_tables`: submission-facing CSV tables.
-- `provenance`: public-release transformations and execution-to-public-code mapping.
+- `04_code/environments`: captured package versions from the accepted computations.
+- `06_locked_results`: historical accepted interfaces and compact source data needed for downstream reproduction.
+- `validation/GSE134431_DFU_vs_DFS`: public M09 code, parameters, sample manifest, reference effects, and necessary result objects.
+- `figures`: current submission-facing figures plus clearly identified historical figure versions.
+- `supplementary_tables`: submission-facing machine-readable tables, including the GSE134431 cross-study table (S5).
+- `provenance`: public-release transformations, consistency checks, and execution-to-public-code mapping.
 
-Raw GEO files, the private immutable execution archive, trial scripts, repeated QC attempts, and manuscript author information are intentionally not included.
+Raw GEO files, private execution archives, trial scripts, repeated internal checks, and manuscript author information are intentionally not included.
 
 ## Reproduction routes
 
-1. **Fast manuscript-object reproduction.** Use the accepted compact source objects already included to rebuild robustness synthesis, figures, and supplementary tables without rerunning raw-data preprocessing.
-2. **Full scientific rerun.** Download the GEO raw/supplementary files described in [DATA_ACCESS.md](DATA_ACCESS.md), recreate the documented directory layout, and follow [RUN_ORDER.md](RUN_ORDER.md).
+1. **Fast manuscript-object reproduction.** Use the accepted compact source objects already included to rebuild the v2.0 figures and inspect the supplied supplementary tables without repeating raw-data preprocessing.
+2. **Full scientific reproduction.** Download the GEO raw or supplementary files described in [DATA_ACCESS.md](DATA_ACCESS.md), recreate the documented directory layout, and follow [RUN_ORDER.md](RUN_ORDER.md).
 
-The scripts refuse to overwrite existing output directories. The fast route is sufficient to inspect how the reported tables and figures arise from accepted results; the full route reconstructs bulk and single-cell preprocessing from public raw files.
+The scientific entry points refuse to overwrite an existing output directory. The GSE134431 public script verifies the identity of every declared input before analysis. Its parameters are fixed in `validation/GSE134431_DFU_vs_DFS/config/analysis_parameters.json`.
 
 ## Software
 
 - Python 3.12 was used for provenance, harmonization, sparse conversion, robustness synthesis, figures, and tables.
-- R 4.5.3 was used for bulk microarray and single-cell analysis.
+- R 4.5.3 was used for bulk microarray, bulk RNA-seq validation, and single-cell analysis.
 - Python dependencies are listed in `requirements-python.txt`.
 - R package versions are listed in `requirements-r.txt` and the module-specific environment captures.
 
 ## Traceability
 
-`MANUSCRIPT_CODE_MAP.csv` maps manuscript objects to public scripts, original executed scripts, and governing result locks. Semantic renaming and path-only public-release edits are described in `provenance/PUBLIC_RELEASE_TRANSFORMATIONS.md`. Scientific settings, comparison directions, thresholds, and seeds were not altered during curation.
+`MANUSCRIPT_CODE_MAP.csv` maps manuscript objects to public scripts and their accepted source computations. Semantic renaming and path-only public-release edits are described in `provenance/PUBLIC_RELEASE_TRANSFORMATIONS.md`. Scientific settings, comparison directions, thresholds, and declared exclusions were not altered during public curation.
 
 ## Data and code availability
 

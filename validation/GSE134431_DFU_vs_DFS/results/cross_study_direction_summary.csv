@@ -1,0 +1,12 @@
+metric,value
+common_entrez_genes,17986
+finite_effect_pairs,17986
+nonzero_effect_pairs,17176
+same_nonzero_sign_pairs,7903
+same_nonzero_sign_fraction,0.460118770377271
+pearson_logFC,-0.0121105910590877
+spearman_logFC,-0.0114853115330583
+gse80178_primary_BH_FDR_lt_0_05,0
+gse134431_primary_BH_FDR_lt_0_05,3828
+gse134431_sensitivity_BH_FDR_lt_0_05,3829
+robust_cross_study_genes,0

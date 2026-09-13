@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "analysis": "GSE134431 independent DFU-versus-DFS validation",
+  "cohort": {
+    "primary": {"n": 21, "DFU": 13, "DFS": 8},
+    "overlap31_sensitivity": {
+      "n": 19,
+      "DFU": 12,
+      "DFS": 7,
+      "excluded_gsm": ["GSM3946488", "GSM3946502"]
+    }
+  },
+  "differential_expression": {
+    "primary_gene_BH_FDR_lt_0_05": 4976,
+    "sensitivity_gene_BH_FDR_lt_0_05": 4995,
+    "fdr_threshold": 0.05,
+    "fold_change_threshold": null
+  },
+  "cross_study": {
+    "comparison": "GSE80178 DFU-versus-DFS and GSE134431 DFU-versus-DFS",
+    "common_entrez_genes": 17986,
+    "same_nonzero_direction_fraction": 0.4601187703772706,
+    "pearson_logFC": -0.012110591059087714,
+    "spearman_logFC": -0.011485311533058255,
+    "gse80178_primary_BH_FDR_lt_0_05_in_common_space": 0,
+    "gse134431_primary_BH_FDR_lt_0_05_in_common_space": 3828,
+    "robust_gene_count": 0,
+    "raw_expression_pooling": false,
+    "meta_analysis": false,
+    "dfu_vs_nfs_used": false
+  },
+  "pathway": {
+    "robustness": "not estimable without a prospectively specified pathway collection",
+    "enrichment_performed": false
+  },
+  "interpretation": "GSE134431 adds an independent DFU-versus-DFS cohort, but no gene meets the unchanged two-study robustness rule. This valid null robustness result is not evidence of biological absence."
+}

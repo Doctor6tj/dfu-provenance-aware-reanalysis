@@ -34,6 +34,16 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def portable_sha256_candidates(path: Path) -> set[str]:
+    """Allow declared text hashes to be independent of Git checkout EOL style."""
+    raw = path.read_bytes()
+    candidates = {hashlib.sha256(raw).hexdigest()}
+    if path.suffix.lower() in {".py", ".r", ".md", ".txt", ".csv", ".tsv", ".json"}:
+        normalized = raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+        candidates.add(hashlib.sha256(normalized).hexdigest())
+    return candidates
+
+
 def add(checks: list[dict[str, object]], name: str, passed: bool, details: object) -> None:
     checks.append({"check": name, "status": "PASS" if passed else "FAIL", "details": details})
 
@@ -132,7 +142,7 @@ def main() -> int:
                 path = root / relative
                 if not path.is_file():
                     mapping_errors.append(f"missing public file: {relative}")
-                elif sha256(path) != row["public_sha256"]:
+                elif row["public_sha256"] not in portable_sha256_candidates(path):
                     mapping_errors.append(f"public hash mismatch: {relative}")
     script_paths = {
         path.relative_to(root).as_posix()
