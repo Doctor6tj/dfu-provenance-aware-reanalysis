@@ -1,3 +1,5 @@
+> Historical v2.0 synchronization report. Its GSE80178 platform-dependent results are superseded by the 2.0 ST correction; see `PLATFORM2_CORRECTION_REPORT.md` and `README.md`.
+
 # GitHub synchronization report — Scientific Reports v2.0
 
 ## Outcome

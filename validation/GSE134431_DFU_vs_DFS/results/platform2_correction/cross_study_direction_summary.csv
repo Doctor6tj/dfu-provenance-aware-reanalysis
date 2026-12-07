@@ -1,0 +1,10 @@
+"metric","value"
+"common_entrez_genes",22318
+"nonzero_effect_pairs",20112
+"same_nonzero_sign_pairs",11182
+"same_nonzero_sign_fraction",0.555986475735879
+"pearson_logFC",0.478192504111144
+"spearman_logFC",0.395297604537404
+"gse80178_primary_BH_FDR_lt_0_05",6652
+"gse134431_primary_BH_FDR_lt_0_05",4497
+"robust_cross_study_genes",1496

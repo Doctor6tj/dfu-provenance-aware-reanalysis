@@ -1,0 +1,7 @@
+# Preserve byte-level provenance checks for these historical text inputs on every platform.
+04_code/environments/M03_R_v1/environment_manifest.txt text eol=crlf
+04_code/environments/M03_R_v1/method_api_snapshot_v1.txt text eol=crlf
+06_locked_results/modules/M01_PROVENANCE_AUDIT/v1_metadata_adjudication/gse68183_gse80178_pair_adjudication.csv text eol=crlf
+06_locked_results/modules/M03_WITHIN_STUDY_EFFECTS/v1/M03_RESULT_LOCK_v1.json text eol=crlf
+06_locked_results/modules/M03_WITHIN_STUDY_EFFECTS/v1/M03_ACCEPTED_OBJECT_MANIFEST_v1.csv text eol=crlf
+08_qc/M03_V3_FINAL_DOD_AND_STATE_QC_20260825.json text eol=crlf

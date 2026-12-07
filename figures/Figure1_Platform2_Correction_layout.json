@@ -1,0 +1,909 @@
+{
+  "schema_version": "1.2",
+  "figure_id": "Figure1_platform2_correction_candidate_v1",
+  "candidate_version": "platform2_correction_candidate_v1",
+  "status": "Scientific Reports v2.0 public layout",
+  "canvas": {
+    "width_px": 2126,
+    "height_px": 1880,
+    "background": "#FFFFFF"
+  },
+  "publication": {
+    "target_width_mm": 180.0,
+    "stress_test_width_mm": 170,
+    "candidate_dpi": 300,
+    "final_dpi": 600,
+    "recommended_placement": "full-width / two-column"
+  },
+  "styles": {
+    "profile": "minimal_journal_workflow",
+    "font_family": "Arial, Helvetica, sans-serif",
+    "main_line": {
+      "stroke": "#5F6B76",
+      "width": 2.4
+    },
+    "evidence_convergence": {
+      "stroke": "#7A8590",
+      "width": 2.0
+    },
+    "qualifier_boundary": {
+      "stroke": "#7D858D",
+      "width": 1.8,
+      "dash": [
+        8,
+        8
+      ],
+      "arrow": false
+    },
+    "arrowhead": {
+      "length_px": 11,
+      "width_px": 8,
+      "marker_units": "userSpaceOnUse"
+    },
+    "node_defaults": {
+      "top_accent_line": false,
+      "header_mode": "plain",
+      "stroke_width": 2.4,
+      "radius_px": 18
+    },
+    "section_header": {
+      "underline": false,
+      "decorative_rule": false
+    },
+    "spacing_mm": {
+      "outer_margin_target_low": 6.0,
+      "outer_margin_target_high": 9.0,
+      "sibling_gutter_min": 4.0,
+      "sibling_gutter_target_low": 5.0,
+      "sibling_gutter_target_high": 8.0,
+      "within_stage_vertical_low": 4.0,
+      "within_stage_vertical_high": 6.0,
+      "major_stage_gap_min": 7.0,
+      "major_stage_gap_target_low": 8.0,
+      "major_stage_gap_target_high": 12.0,
+      "integration_transition_target_low": 10.0,
+      "integration_transition_target_high": 14.0,
+      "boundary_gap_low": 3.0,
+      "boundary_gap_high": 5.0,
+      "outer_margin_side_top_min": 5.0,
+      "outer_margin_bottom_min": 2.0
+    },
+    "text_alignment": {
+      "information_card": "left",
+      "integration_card": "left",
+      "qualifier_card": "left",
+      "left_padding_mm_target_low": 3.0,
+      "left_padding_mm_target_high": 4.0,
+      "left_padding_mm_min": 2.5,
+      "shared_anchor_tolerance_mm": 0.5,
+      "mixed_alignment_default_allowed": false
+    },
+    "palette": {
+      "text": "#27323C",
+      "connector": "#5F6B76",
+      "blue": "#4B7EAF",
+      "blue_fill": "#EDF4FB",
+      "green": "#5A9B55",
+      "green_fill": "#F1F7F0",
+      "synthesis": "#6E7F73",
+      "synthesis_fill": "#F4F7F4",
+      "boundary": "#7D858D",
+      "boundary_fill": "#FAFAF9"
+    }
+  },
+  "nodes": [
+    {
+      "id": "N_INPUT",
+      "node_class": "information_card",
+      "x": 90,
+      "y": 67,
+      "w": 1946,
+      "h": 280,
+      "radius": 18,
+      "fill": "#F7F8F8",
+      "stroke": "#8793A0",
+      "stroke_width": 2.4,
+      "stage_id": "01_input",
+      "text_alignment": "left",
+      "text_left_padding_px": 38,
+      "text_blocks": [
+        {
+          "id": "N_INPUT_title",
+          "lines": [
+            "Six public human DFU transcriptomic series"
+          ],
+          "x": 128,
+          "y": 129,
+          "font_size": 38,
+          "font_sizes": [
+            38
+          ],
+          "font_weight": 700,
+          "font_weights": [
+            700
+          ],
+          "line_gap": 1.18,
+          "line_gaps": [],
+          "text_anchor": "start"
+        },
+        {
+          "id": "N_INPUT_body",
+          "lines": [
+            "127 accession records mapped to 94 conservative analytic units",
+            "Primary bulk: GSE80178 | independent validation: GSE134431",
+            "Exact-reuse audit: GSE68183 | supporting single-cell: GSE165816",
+            "Other contexts: GSE143735 and GSE199939"
+          ],
+          "x": 128,
+          "y": 184,
+          "font_size": 34,
+          "font_sizes": [
+            34,
+            34,
+            34,
+            34
+          ],
+          "font_weight": 400,
+          "font_weights": [
+            400,
+            400,
+            400,
+            400
+          ],
+          "line_gap": 1.18,
+          "line_gaps": [
+            6,
+            6,
+            6
+          ],
+          "text_anchor": "start"
+        }
+      ]
+    },
+    {
+      "id": "N_IDENTITY",
+      "node_class": "information_card",
+      "x": 90,
+      "y": 450,
+      "w": 604,
+      "h": 258,
+      "radius": 18,
+      "fill": "#EDF4FB",
+      "stroke": "#4B7EAF",
+      "stroke_width": 2.4,
+      "stage_id": "02_integrity",
+      "text_alignment": "left",
+      "text_left_padding_px": 38,
+      "text_blocks": [
+        {
+          "id": "N_IDENTITY_title",
+          "lines": [
+            "Source-object identity"
+          ],
+          "x": 128,
+          "y": 512,
+          "font_size": 38,
+          "font_sizes": [
+            38
+          ],
+          "font_weight": 700,
+          "font_weights": [
+            700
+          ],
+          "line_gap": 1.18,
+          "line_gaps": [],
+          "text_anchor": "start"
+        },
+        {
+          "id": "N_IDENTITY_body",
+          "lines": [
+            "Six GSE68183 controls",
+            "exactly matched GSE80178",
+            "Aliases added no evidence"
+          ],
+          "x": 128,
+          "y": 567,
+          "font_size": 34,
+          "font_sizes": [
+            34,
+            34,
+            34
+          ],
+          "font_weight": 400,
+          "font_weights": [
+            400,
+            400,
+            400
+          ],
+          "line_gap": 1.18,
+          "line_gaps": [
+            6,
+            6
+          ],
+          "text_anchor": "start"
+        }
+      ],
+      "sibling_group": "integrity"
+    },
+    {
+      "id": "N_COMPARATOR",
+      "node_class": "information_card",
+      "x": 761,
+      "y": 450,
+      "w": 604,
+      "h": 258,
+      "radius": 18,
+      "fill": "#EDF4FB",
+      "stroke": "#4B7EAF",
+      "stroke_width": 2.4,
+      "stage_id": "02_integrity",
+      "text_alignment": "left",
+      "text_left_padding_px": 38,
+      "text_blocks": [
+        {
+          "id": "N_COMPARATOR_title",
+          "lines": [
+            "Comparator roles"
+          ],
+          "x": 799,
+          "y": 512,
+          "font_size": 38,
+          "font_sizes": [
+            38
+          ],
+          "font_weight": 700,
+          "font_weights": [
+            700
+          ],
+          "line_gap": 1.18,
+          "line_gaps": [],
+          "text_anchor": "start"
+        },
+        {
+          "id": "N_COMPARATOR_body",
+          "lines": [
+            "DFU, DFS, and NFS remained",
+            "distinct biological strata",
+            "DFU-versus-NFS stayed",
+            "separate from validation"
+          ],
+          "x": 799,
+          "y": 567,
+          "font_size": 34,
+          "font_sizes": [
+            34,
+            34,
+            34,
+            34
+          ],
+          "font_weight": 400,
+          "font_weights": [
+            400,
+            400,
+            400,
+            400
+          ],
+          "line_gap": 1.18,
+          "line_gaps": [
+            6,
+            6,
+            6
+          ],
+          "text_anchor": "start"
+        }
+      ],
+      "sibling_group": "integrity"
+    },
+    {
+      "id": "N_UNIT",
+      "node_class": "information_card",
+      "x": 1432,
+      "y": 450,
+      "w": 604,
+      "h": 258,
+      "radius": 18,
+      "fill": "#EDF4FB",
+      "stroke": "#4B7EAF",
+      "stroke_width": 2.4,
+      "stage_id": "02_integrity",
+      "text_alignment": "left",
+      "text_left_padding_px": 38,
+      "text_blocks": [
+        {
+          "id": "N_UNIT_title",
+          "lines": [
+            "Participant-level units"
+          ],
+          "x": 1470,
+          "y": 512,
+          "font_size": 38,
+          "font_sizes": [
+            38
+          ],
+          "font_weight": 700,
+          "font_weights": [
+            700
+          ],
+          "line_gap": 1.18,
+          "line_gaps": [],
+          "text_anchor": "start"
+        },
+        {
+          "id": "N_UNIT_body",
+          "lines": [
+            "Participants were clinical",
+            "inferential units",
+            "Cells, libraries, and reuse",
+            "were not independent units"
+          ],
+          "x": 1470,
+          "y": 567,
+          "font_size": 34,
+          "font_sizes": [
+            34,
+            34,
+            34,
+            34
+          ],
+          "font_weight": 400,
+          "font_weights": [
+            400,
+            400,
+            400,
+            400
+          ],
+          "line_gap": 1.18,
+          "line_gaps": [
+            6,
+            6,
+            6
+          ],
+          "text_anchor": "start"
+        }
+      ],
+      "sibling_group": "integrity"
+    },
+    {
+      "id": "N_BULK",
+      "node_class": "information_card",
+      "x": 123,
+      "y": 840,
+      "w": 906,
+      "h": 325,
+      "radius": 18,
+      "fill": "#EDF4FB",
+      "stroke": "#4B7EAF",
+      "stroke_width": 2.4,
+      "stage_id": "03_streams",
+      "text_alignment": "left",
+      "text_left_padding_px": 38,
+      "text_blocks": [
+        {
+          "id": "N_BULK_title",
+          "lines": [
+            "Independent bulk cohorts"
+          ],
+          "x": 161,
+          "y": 902,
+          "font_size": 38,
+          "font_sizes": [
+            38
+          ],
+          "font_weight": 700,
+          "font_weights": [
+            700
+          ],
+          "line_gap": 1.18,
+          "line_gaps": [],
+          "text_anchor": "start"
+        },
+        {
+          "id": "N_BULK_body",
+          "lines": [
+            "GSE80178: 6 DFU | 3 DFS",
+            "GSE134431: 13 DFU | 8 DFS",
+            "Overlap-31: 12 DFU | 7 DFS",
+            "Both overlap-31 samples excluded"
+          ],
+          "x": 161,
+          "y": 957,
+          "font_size": 34,
+          "font_sizes": [
+            34,
+            34,
+            34,
+            34
+          ],
+          "font_weight": 400,
+          "font_weights": [
+            400,
+            400,
+            400,
+            400
+          ],
+          "line_gap": 1.18,
+          "line_gaps": [
+            6,
+            6,
+            6
+          ],
+          "text_anchor": "start"
+        }
+      ],
+      "sibling_group": "streams"
+    },
+    {
+      "id": "N_SC",
+      "node_class": "information_card",
+      "x": 1097,
+      "y": 840,
+      "w": 906,
+      "h": 325,
+      "radius": 18,
+      "fill": "#F1F7F0",
+      "stroke": "#5A9B55",
+      "stroke_width": 2.4,
+      "stage_id": "03_streams",
+      "text_alignment": "left",
+      "text_left_padding_px": 38,
+      "text_blocks": [
+        {
+          "id": "N_SC_title",
+          "lines": [
+            "Supporting single-cell context"
+          ],
+          "x": 1135,
+          "y": 902,
+          "font_size": 38,
+          "font_sizes": [
+            38
+          ],
+          "font_weight": 700,
+          "font_weights": [
+            700
+          ],
+          "line_gap": 1.18,
+          "line_gaps": [],
+          "text_anchor": "start"
+        },
+        {
+          "id": "N_SC_body",
+          "lines": [
+            "GSE165816 foot skin",
+            "14 libraries from 11 participants",
+            "Participant-by-cell-type pseudobulk",
+            "No association passed global BH"
+          ],
+          "x": 1135,
+          "y": 957,
+          "font_size": 34,
+          "font_sizes": [
+            34,
+            34,
+            34,
+            34
+          ],
+          "font_weight": 400,
+          "font_weights": [
+            400,
+            400,
+            400,
+            400
+          ],
+          "line_gap": 1.18,
+          "line_gaps": [
+            6,
+            6,
+            6
+          ],
+          "text_anchor": "start"
+        }
+      ],
+      "sibling_group": "streams"
+    },
+    {
+      "id": "N_SYNTHESIS",
+      "node_class": "integration_card",
+      "x": 258,
+      "y": 1310,
+      "w": 1610,
+      "h": 224,
+      "radius": 18,
+      "fill": "#F4F7F4",
+      "stroke": "#6E7F73",
+      "stroke_width": 2.4,
+      "stage_id": "04_interpretation",
+      "text_alignment": "left",
+      "text_left_padding_px": 38,
+      "text_blocks": [
+        {
+          "id": "N_SYNTHESIS_title",
+          "lines": [
+            "Provenance-aware evidence assessment"
+          ],
+          "x": 296,
+          "y": 1372,
+          "font_size": 38,
+          "font_sizes": [
+            38
+          ],
+          "font_weight": 700,
+          "font_weights": [
+            700
+          ],
+          "line_gap": 1.18,
+          "line_gaps": [],
+          "text_anchor": "start"
+        },
+        {
+          "id": "N_SYNTHESIS_body",
+          "lines": [
+            "Common Entrez space: 22,318 genes | rule met: 1,496",
+            "GSE134431 full-universe BH-FDR genes: 4,976",
+            "Single-cell analysis provided supporting healing context"
+          ],
+          "x": 296,
+          "y": 1427,
+          "font_size": 34,
+          "font_sizes": [
+            34,
+            34,
+            34
+          ],
+          "font_weight": 400,
+          "font_weights": [
+            400,
+            400,
+            400
+          ],
+          "line_gap": 1.18,
+          "line_gaps": [
+            6,
+            6
+          ],
+          "text_anchor": "start"
+        }
+      ]
+    },
+    {
+      "id": "N_BOUNDARY",
+      "node_class": "qualifier_card",
+      "x": 313,
+      "y": 1590,
+      "w": 1500,
+      "h": 213,
+      "radius": 18,
+      "fill": "#FAFAF9",
+      "stroke": "#7D858D",
+      "stroke_width": 1.8,
+      "stage_id": "04_interpretation",
+      "text_alignment": "left",
+      "text_left_padding_px": 38,
+      "text_blocks": [
+        {
+          "id": "N_BOUNDARY_title",
+          "lines": [
+            "Interpretation boundary"
+          ],
+          "x": 351,
+          "y": 1652,
+          "font_size": 38,
+          "font_sizes": [
+            38
+          ],
+          "font_weight": 700,
+          "font_weights": [
+            700
+          ],
+          "line_gap": 1.18,
+          "line_gaps": [],
+          "text_anchor": "start"
+        },
+        {
+          "id": "N_BOUNDARY_body",
+          "lines": [
+            "Two-cohort rule requires significance and direction stability",
+            "Pathway robustness was not estimated; no post-hoc enrichment",
+            "Associations require independent prospective validation"
+          ],
+          "x": 351,
+          "y": 1707,
+          "font_size": 34,
+          "font_sizes": [
+            34,
+            34,
+            34
+          ],
+          "font_weight": 400,
+          "font_weights": [
+            400,
+            400,
+            400
+          ],
+          "line_gap": 1.18,
+          "line_gaps": [
+            6,
+            6
+          ],
+          "text_anchor": "start"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "E_INPUT_STEM",
+      "edge_type": "main_flow",
+      "points": [
+        [
+          1063,
+          347
+        ],
+        [
+          1063,
+          400
+        ]
+      ],
+      "stroke": "#5F6B76",
+      "stroke_width": 2.4,
+      "arrow": false
+    },
+    {
+      "id": "E_INPUT_DIST",
+      "edge_type": "parallel_evidence_branch",
+      "points": [
+        [
+          392,
+          400
+        ],
+        [
+          1734,
+          400
+        ]
+      ],
+      "stroke": "#5F6B76",
+      "stroke_width": 2.4,
+      "arrow": false
+    },
+    {
+      "id": "E_TO_IDENTITY",
+      "edge_type": "parallel_evidence_branch",
+      "points": [
+        [
+          392,
+          400
+        ],
+        [
+          392,
+          450
+        ]
+      ],
+      "stroke": "#5F6B76",
+      "stroke_width": 2.4,
+      "arrow": true,
+      "to": "N_IDENTITY"
+    },
+    {
+      "id": "E_TO_COMPARATOR",
+      "edge_type": "parallel_evidence_branch",
+      "points": [
+        [
+          1063,
+          400
+        ],
+        [
+          1063,
+          450
+        ]
+      ],
+      "stroke": "#5F6B76",
+      "stroke_width": 2.4,
+      "arrow": true,
+      "to": "N_COMPARATOR"
+    },
+    {
+      "id": "E_TO_UNIT",
+      "edge_type": "parallel_evidence_branch",
+      "points": [
+        [
+          1734,
+          400
+        ],
+        [
+          1734,
+          450
+        ]
+      ],
+      "stroke": "#5F6B76",
+      "stroke_width": 2.4,
+      "arrow": true,
+      "to": "N_UNIT"
+    },
+    {
+      "id": "E_IDENTITY_DOWN",
+      "edge_type": "evidence_convergence",
+      "points": [
+        [
+          392,
+          708
+        ],
+        [
+          392,
+          770
+        ]
+      ],
+      "stroke": "#7A8590",
+      "stroke_width": 2.0,
+      "arrow": false
+    },
+    {
+      "id": "E_COMPARATOR_DOWN",
+      "edge_type": "evidence_convergence",
+      "points": [
+        [
+          1063,
+          708
+        ],
+        [
+          1063,
+          770
+        ]
+      ],
+      "stroke": "#7A8590",
+      "stroke_width": 2.0,
+      "arrow": false
+    },
+    {
+      "id": "E_UNIT_DOWN",
+      "edge_type": "evidence_convergence",
+      "points": [
+        [
+          1734,
+          708
+        ],
+        [
+          1734,
+          770
+        ]
+      ],
+      "stroke": "#7A8590",
+      "stroke_width": 2.0,
+      "arrow": false
+    },
+    {
+      "id": "E_INTEGRITY_DIST",
+      "edge_type": "evidence_convergence",
+      "points": [
+        [
+          392,
+          770
+        ],
+        [
+          1734,
+          770
+        ]
+      ],
+      "stroke": "#7A8590",
+      "stroke_width": 2.0,
+      "arrow": false
+    },
+    {
+      "id": "E_TO_BULK",
+      "edge_type": "parallel_evidence_branch",
+      "points": [
+        [
+          576,
+          770
+        ],
+        [
+          576,
+          840
+        ]
+      ],
+      "stroke": "#4B7EAF",
+      "stroke_width": 2.4,
+      "arrow": true,
+      "to": "N_BULK"
+    },
+    {
+      "id": "E_TO_SC",
+      "edge_type": "parallel_evidence_branch",
+      "points": [
+        [
+          1550,
+          770
+        ],
+        [
+          1550,
+          840
+        ]
+      ],
+      "stroke": "#5A9B55",
+      "stroke_width": 2.4,
+      "arrow": true,
+      "to": "N_SC"
+    },
+    {
+      "id": "E_BULK_CONVERGE",
+      "edge_type": "evidence_convergence",
+      "points": [
+        [
+          576,
+          1165
+        ],
+        [
+          576,
+          1230
+        ],
+        [
+          1063,
+          1230
+        ]
+      ],
+      "stroke": "#4B7EAF",
+      "stroke_width": 2.0,
+      "arrow": false
+    },
+    {
+      "id": "E_SC_SUPPORT",
+      "edge_type": "supportive_input",
+      "points": [
+        [
+          1550,
+          1165
+        ],
+        [
+          1550,
+          1230
+        ],
+        [
+          1063,
+          1230
+        ]
+      ],
+      "stroke": "#5A9B55",
+      "stroke_width": 2.0,
+      "arrow": false
+    },
+    {
+      "id": "E_TO_SYNTHESIS",
+      "edge_type": "evidence_convergence",
+      "points": [
+        [
+          1063,
+          1230
+        ],
+        [
+          1063,
+          1310
+        ]
+      ],
+      "stroke": "#5F6B76",
+      "stroke_width": 2.4,
+      "arrow": true,
+      "to": "N_SYNTHESIS"
+    },
+    {
+      "id": "E_TO_BOUNDARY",
+      "edge_type": "qualifier_boundary",
+      "points": [
+        [
+          1063,
+          1534
+        ],
+        [
+          1063,
+          1590
+        ]
+      ],
+      "stroke": "#7D858D",
+      "stroke_width": 1.8,
+      "dash": [
+        8,
+        8
+      ],
+      "arrow": false,
+      "to": "N_BOUNDARY"
+    }
+  ]
+}

@@ -1,6 +1,10 @@
 # How sample provenance, comparator choice, and inferential units alter conclusions from public diabetic foot ulcer transcriptomics
 
-This repository contains the analysis code, provenance tables, participant/sample interfaces, figure sources, and machine-readable results for the Scientific Reports v2.0 version of an empirical methodological reanalysis of six public diabetic foot ulcer (DFU) and related skin transcriptomic series.
+This repository contains the analysis code, provenance tables, participant/sample interfaces, figure sources, and machine-readable results for an empirical methodological reanalysis of six public diabetic foot ulcer (DFU) and related skin transcriptomic series.
+
+## Platform correction
+
+The GSE80178 and GSE68183 CEL files are Human Gene 2.0 ST arrays. An earlier release incorrectly used Human Gene 1.0 ST platform and annotation packages. The revised analysis uses the 2.0 ST design and annotation. Historical files are retained for provenance and must not be used as current effect estimates. See [the correction record](validation/GSE134431_DFU_vs_DFS/results/platform2_correction/README.md) for methods, reproducibility and limitations.
 
 The study evaluates how three upstream analytical decisions change the apparent evidence base:
 
@@ -10,11 +14,11 @@ The study evaluates how three upstream analytical decisions change the apparent 
 
 ## Main interpretive boundary
 
-Six GSE68183 control profiles were exact complete-byte SHA-256 matches to six GSE80178 control profiles and therefore did not constitute an independent validation dataset. In the primary all-12 GSE80178 analyses, no gene passed Benjamini-Hochberg (BH) FDR 0.05. Threshold-crossing genes appeared only in the targeted n=11 single-profile exclusion sensitivity analysis and were retained as sensitivity findings.
+Six GSE68183 control profiles were exact complete-byte SHA-256 matches to six GSE80178 control profiles and therefore did not constitute an independent validation dataset. With the corrected 2.0 ST design, the all-12 GSE80178 analysis identified 7,512 DFU-versus-DFS and 9,457 DFU-versus-NFS genes at Benjamini–Hochberg (BH) FDR below 0.05, among 26,015 mapped genes. A separate sensitivity analysis excludes GSM2114233, the array selected under the earlier platform configuration.
 
 GSE134431 provides a second independent, compatible bulk DFU-versus-diabetic foot skin (DFS) comparison. Its primary cohort contains 13 DFU and 8 DFS samples; the declared overlap-31 sensitivity simultaneously excludes GSM3946488 and GSM3946502, leaving 12 DFU and 7 DFS samples. The GSE134431 primary analysis identified 4,976 genes at BH FDR below 0.05.
 
-The accepted GSE80178 and GSE134431 DFU-versus-DFS effects shared 17,986 unambiguously mapped Entrez genes. Under the unchanged two-study robustness rule, no gene met all requirements (cross-study robust genes = 0). Pathway robustness was not estimated, and no post-hoc pathway collection selection or enrichment was performed. GSE80178 DFU-versus-nondiabetic foot skin (NFS) remains a separate estimand and was not mixed with GSE134431.
+The corrected GSE80178 and GSE134431 DFU-versus-DFS effects shared 22,318 unambiguously mapped Entrez genes. Under the existing two-study rule, 1,496 genes met all requirements. Pathway robustness was not estimated and no post-hoc pathway collection selection or enrichment was performed. GSE80178 DFU-versus-nondiabetic foot skin (NFS) remains a separate estimand and was not mixed with GSE134431.
 
 In the supporting participant-level single-cell analysis, 14 foot-skin libraries from 11 participants yielded 65,624 eligible gene-by-cell-type tests. No association passed the global BH correction (minimum global FDR 0.309). This analysis provides healing-outcome context and is not an independent replication of the bulk ulcer-versus-intact-skin contrasts.
 

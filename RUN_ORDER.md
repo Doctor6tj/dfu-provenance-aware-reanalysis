@@ -1,5 +1,67 @@
 # Run order
 
+## Corrected GSE80178 platform and cross-study comparison
+
+The earlier GSE80178 commands further down reproduce the historical 1.0 ST configuration. Use the 2.0 ST correction below for current GSE80178-derived results. Install `pd.hugene.2.0.st` 3.14.1 and `hugene20sttranscriptcluster.db` 8.8.0 alongside the recorded R dependencies. The source arrays and other inputs are listed in `DATA_ACCESS.md`.
+
+```bash
+Rscript --vanilla 04_code/R/m03_run_gse80178_platform2_correction_v1.R \
+  03_data/raw_external_READ_ONLY/GSE80178/GSE80178_RAW.tar \
+  04_code/configs/M03_GSE80178_sample_manifest_v1.csv \
+  04_code/parameter_manifests/M03_PLATFORM2_CORRECTION_primary_v1.json \
+  outputs/platform2_primary
+
+Rscript --vanilla 04_code/R/m03_run_gse80178_platform2_correction_v1.R \
+  03_data/raw_external_READ_ONLY/GSE80178/GSE80178_RAW.tar \
+  04_code/configs/M03_GSE80178_sample_manifest_sensitivity_exclude_GSM2114233_v1.csv \
+  04_code/parameter_manifests/M03_PLATFORM2_CORRECTION_sensitivity_exclude_GSM2114233_v1.json \
+  outputs/platform2_sensitivity
+
+Rscript --vanilla 04_code/R/compare_gse80178_platform2_gse134431_v1.R \
+  outputs/platform2_primary/M03_gene_effects_DFU_vs_DFS.tsv.gz \
+  validation/GSE134431_DFU_vs_DFS/results/gse134431_gene_effects_primary.csv.gz \
+  validation/GSE134431_DFU_vs_DFS/results/gse134431_gene_effects_overlap31_sensitivity.csv.gz \
+  outputs/platform2_cross_study
+```
+
+The corrected reuse analysis below reads the included, checksum-verified corrected GSE80178 effect tables under `05_analysis_steps/M03_PLATFORM2_CORRECTION/runs`. Each retained output manifest lists the complete original run inventory; only the analysis inputs and selected result tables needed for this repository are distributed.
+
+```bash
+Rscript --vanilla 04_code/R/m04_run_platform2_correction_v1.R \
+  03_data/raw_external_READ_ONLY/GSE68183/GSE68183_RAW.tar \
+  03_data/raw_external_READ_ONLY/GSE80178/GSE80178_RAW.tar \
+  04_code/parameter_manifests/M04_PLATFORM2_CORRECTION_v1.json \
+  outputs/platform2_reuse
+```
+
+Generate Figures 3 and 4 from the included source tables. Add `--final` for 600-dpi PNG and vector PDF output.
+
+```bash
+python 04_code/Python/plot_platform2_corrected_figures.py \
+  --reuse validation/GSE134431_DFU_vs_DFS/results/platform2_correction/reuse/M04_reuse_axis_summary.csv \
+  --primary 05_analysis_steps/M03_PLATFORM2_CORRECTION/runs/primary_v1/M03_result_summary.json \
+  --sensitivity 05_analysis_steps/M03_PLATFORM2_CORRECTION/runs/sensitivity_v1/M03_result_summary.json \
+  --cross-summary validation/GSE134431_DFU_vs_DFS/results/platform2_correction/cross_study_direction_summary.csv \
+  --cross-table validation/GSE134431_DFU_vs_DFS/results/platform2_correction/cross_study_gene_comparison.csv.gz \
+  --output-dir outputs/platform2_figures --final
+```
+
+Generate the corrected Figure 1 from the versioned layout and summary. CairoSVG requires a working Cairo installation.
+
+```bash
+python 04_code/Python/plot_platform2_corrected_figure1.py \
+  --repository-root . \
+  --cross-summary validation/GSE134431_DFU_vs_DFS/results/platform2_correction/cross_study_direction_summary.csv \
+  --gse134431-summary validation/GSE134431_DFU_vs_DFS/results/analysis_summary.json \
+  --output-dir outputs/platform2_figure1 --final
+
+Rscript --vanilla 04_code/R/export_figureS1_corrected_categories_v1.R . outputs/categories_figureS1
+```
+
+## Historical execution routes
+
+These commands and their pre-correction figure and cross-study products reproduce the prior release and are not current platform-corrected results.
+
 Run commands from the repository root. Use a new output directory for every run; the scientific entry points intentionally refuse overwrite. Raw-data analysis can be skipped when only the accepted manuscript objects need to be rebuilt.
 
 ## 1. Provenance audit and metadata adjudication
@@ -120,9 +182,9 @@ Rscript --vanilla 04_code/R/m07_run_full_core_analysis_v1.R \
   outputs/M07_single_cell
 ```
 
-## 8. Scientific Reports v2.0 figures and supplementary tables
+## 8. Historical Scientific Reports v2.0 figures and supplementary tables
 
-Figures 2 and S1 are unchanged from the prior release and can be rebuilt with the existing figure exporters. The current Figures 1, 3, and 4 are assembled from accepted source data without rerunning expression models:
+This historical command rebuilds the superseded pre-correction figures. Use the correction commands above for current Figures 1, 3, 4 and S1. Figure 2 is unchanged:
 
 ```bash
 python 04_code/Python/build_scientific_reports_v2_figures.py \
@@ -130,4 +192,4 @@ python 04_code/Python/build_scientific_reports_v2_figures.py \
   --output-dir outputs/scientific_reports_v2_figures
 ```
 
-The current S5 table is `supplementary_tables/Supplementary_Table_S5_GSE134431_Cross_Study_Robustness_v2.0.csv.gz`. Historical S1-S4 tables remain in place; their M09-affected rows were updated directly from accepted interfaces. No post-hoc pathway table is generated.
+The historical S5 table is `supplementary_tables/Supplementary_Table_S5_GSE134431_Cross_Study_Robustness_v2.0.csv.gz`; the corrected table is `supplementary_tables/Supplementary_Table_S5_Platform2_Correction.csv.gz`. Historical S1-S4 tables remain in place; their M09-affected rows were updated directly from accepted interfaces. No post-hoc pathway table is generated.

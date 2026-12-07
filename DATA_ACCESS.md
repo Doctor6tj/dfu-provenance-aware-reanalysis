@@ -53,3 +53,7 @@ The complete expected path, filename, size, public URL when recorded, and SHA-25
 
 For GSE165816, the 14-library core manifest is authoritative for the supporting analysis. Forearm and peripheral-blood libraries are excluded. For GSE199939, public files may be retained for background inspection, but the series must not enter the core DFU analysis.
 
+
+## Corrected GSE80178 platform
+
+The GSE80178 and GSE68183 raw CEL headers identify Human Gene 2.0 ST. Reproducing the corrected array analysis requires `pd.hugene.2.0.st` 3.14.1 and `hugene20sttranscriptcluster.db` 8.8.0; the earlier 1.0 ST configuration is historical. The raw CEL archives are not distributed here. See `RUN_ORDER.md` for corrected commands.

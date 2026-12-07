@@ -1,8 +1,9 @@
 # GSE134431 independent DFU-versus-DFS validation
 
-This directory contains the public, submission-facing materials for the
-independent GSE134431 bulk validation added for the Scientific Reports v2.0
-version of the study.
+This directory contains the GSE134431 bulk analysis and its comparison with
+GSE80178. The within-cohort GSE134431 results are unchanged. The GSE80178
+platform was corrected from Human Gene 1.0 ST to 2.0 ST; see
+[`results/platform2_correction`](results/platform2_correction/README.md).
 
 ## Design
 
@@ -19,11 +20,9 @@ version of the study.
 
 ## Result boundary
 
-GSE134431 contained 4,976 primary BH-FDR-significant Entrez genes. The primary
-GSE134431 effects were compared with the accepted GSE80178 DFU-versus-DFS
-effects across 17,986 common, unambiguously mapped Entrez genes. No gene met
-the unchanged two-study robustness rule. This is a valid null robustness
-result, not evidence that DFU biology is absent.
+GSE134431 contained 4,976 primary BH-FDR-significant Entrez genes. The corrected
+GSE80178 and GSE134431 DFU-versus-DFS effects share 22,318 unambiguously mapped
+Entrez genes, of which 1,496 meet the existing two-study rule.
 
 Pathway robustness was not estimated because no pathway collection had been
 prospectively specified for this comparison. No post-hoc pathway enrichment
@@ -35,11 +34,14 @@ was performed. GSE80178 DFU-versus-NFS results were not used.
 - `config/analysis_parameters.json`: analysis settings and input identities.
 - `config/sample_manifest.csv`: exact 21-sample primary cohort and the two
   jointly excluded sensitivity records.
-- `reference/gse80178_dfu_vs_dfs_gene_effects.tsv.gz`: accepted GSE80178
-  DFU-versus-DFS gene effects used only for cross-study comparison.
-- `results/`: compact primary, sensitivity, and cross-study result objects.
+- `reference/gse80178_dfu_vs_dfs_gene_effects.tsv.gz`: historical GSE80178
+  effects from the superseded platform configuration.
+- `results/`: GSE134431 primary and sensitivity effects, historical
+  cross-study summaries, and the corrected `platform2_correction` comparison.
 - `CODE_PROVENANCE.md`: relationship between the public script and the script
   used for the accepted computation.
 
 The official GSE134431 workbook is not redistributed. Download instructions
 and its SHA-256 identity are provided in `../../DATA_ACCESS.md`.
+
+The original `results/analysis_summary.json` and `config/analysis_parameters.json` retain their historical cross-study fields (17,986/0); the GSE134431-only effects remain valid. Use `results/platform2_correction/` for the corrected cross-study comparison.
