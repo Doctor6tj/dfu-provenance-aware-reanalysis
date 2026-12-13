@@ -1,13 +1,21 @@
-# Machine-readable supplementary tables
+# Machine-readable tables
 
-The corrected cross-study table is `Supplementary_Table_S5_Platform2_Correction.csv.gz`, containing 22,318 shared Entrez genes. The older v2.0 S5 file remains as a historical record and reflects the superseded 1.0 ST configuration. The `direction_category` field in the corrected table separates zero effects from opposite signs.
+Each CSV corresponds to one sheet or one part of the main table. The large gene-level comparison is a gzip-compressed CSV. Read gene symbols as strings to avoid spreadsheet conversions. See [data access](../DATA_ACCESS.md) for the source series and [check_evidence.py](../code/check_evidence.py) for checks of the counts and membership rules.
 
-The earlier Scientific Reports v2.0 supplementary data files were:
-
-- `Supplementary_Table_S1_Exact_Sample_Reuse_v01.csv`: exact GSE68183/GSE80178 source-object reuse pairs.
-- `Supplementary_Table_S2_Participant_Sample_Interface_v01.csv`: participant/specimen interface, including the 21 GSE134431 validation samples.
-- `Supplementary_Table_S3_Dataset_Roles_and_Comparability_v01.csv`: dataset roles, transformations, and quantitative boundaries.
-- `Supplementary_Table_S4_Comparator_Compatibility_v01.csv`: declared contrasts and comparator compatibility.
-- `Supplementary_Table_S5_GSE134431_Cross_Study_Robustness_v2.0.csv.gz`: 17,986 common Entrez genes under the superseded 1.0 ST configuration; do not use for current results.
-
-The existing Table 1 machine-readable source files remain alongside the supplementary tables. Historical S1-S4 filenames are retained for continuity; only M09-affected rows were updated. S5 contains no pathway-enrichment results because pathway robustness was not estimated.
+- [Table 1a](Table_1a.csv)
+- [Table 1b](Table_1b.csv)
+- [Table S1 Control pairs](Table_S1_Control_pairs.csv)
+- [Table S2 Descriptive scores](Table_S2_Descriptive_scores.csv)
+- [Table S2 Foot libraries](Table_S2_Foot_libraries.csv)
+- [Table S2 Markers](Table_S2_Markers.csv)
+- [Table S2 Model eligibility](Table_S2_Model_eligibility.csv)
+- [Table S2 Participant profiles](Table_S2_Participant_profiles.csv)
+- [Table S2 Signature](Table_S2_Signature.csv)
+- [Table S2 Ulcer number matches](Table_S2_Ulcer_number_matches.csv)
+- [Table S2 Units](Table_S2_Units.csv)
+- [Table S3 Study roles](Table_S3_Study_roles.csv)
+- [Table S4 Array threshold counts](Table_S4_Array_threshold_counts.csv)
+- [Table S4 Contrasts](Table_S4_Contrasts.csv)
+- [Table S5](Table_S5.csv.gz)
+- [Table S5 Counts](Table_S5_Counts.csv)
+- [Table S5 Definitions](Table_S5_Definitions.csv)

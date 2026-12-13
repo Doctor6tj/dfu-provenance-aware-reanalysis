@@ -1,0 +1,40 @@
+{
+  "dataset": "GSE134431",
+  "contrast": "DFU minus DFS",
+  "cohort": {
+    "primary": {
+      "n": 21,
+      "DFU": 13,
+      "DFS": 8
+    },
+    "overlap31_sensitivity": {
+      "n": 19,
+      "DFU": 12,
+      "DFS": 7,
+      "excluded_gsm": [
+        "GSM3946488",
+        "GSM3946502"
+      ]
+    }
+  },
+  "gene_space": 26107,
+  "primary_bh_below_0_05": 4976,
+  "exclusion_bh_below_0_05": 4995,
+  "comparison_with_GSE80178": {
+    "platform": "Human Gene 2.0 ST",
+    "common_entrez_genes": 22318,
+    "nonzero_pairs": 20112,
+    "same_direction": 11182,
+    "both_primary_thresholds": 1860,
+    "opposite_directions_among_both_significant": 364,
+    "meets_numerical_criteria": 1496,
+    "also_significant_after_exclusion": 1336,
+    "direction_only_after_exclusion": 160,
+    "participant_overlap": "unresolved",
+    "scan_day_and_ulcer_group_separable": false,
+    "independent_replication": "not established",
+    "dfu_vs_nfs_used": false,
+    "pathway_robustness": "not assessed",
+    "enrichment_performed": false
+  }
+}

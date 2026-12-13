@@ -1,0 +1,6 @@
+Array accession,Array title,RNA accession,RNA title,RNA workbook label,RNA record retained after excluding both 31 records,Interpretation
+GSM2114231,Diabetic Foot Ulcer 07,GSM3946493,DFU Patient UM#7W4,DFU- Patient UM#7Week4,True,"Number only. Common donor, visit and specimen identity unconfirmed."
+GSM2114233,Diabetic Foot Ulcer 15,GSM3946495,DFU Patient UM#15W0,DFU- Patient UM#15Week0,True,"Number only. Common donor, visit and specimen identity unconfirmed."
+GSM2114234,Diabetic Foot Ulcer 24,GSM3946497,DFU Patient UM#24W0,DFU- Patient UM#24Week0,True,"Number only. Common donor, visit and specimen identity unconfirmed."
+GSM2114235,Diabetic Foot Ulcer 27,GSM3946500,DFU Patient UM#27W4,DFU- Patient UM#27Week4,True,"Number only. Common donor, visit and specimen identity unconfirmed."
+GSM2114236,Diabetic Foot Ulcer 31,GSM3946502,DFU Patient UM#31W4,DFU- Patient UM#31Week4,False,"Number only. Common donor, visit and specimen identity unconfirmed."

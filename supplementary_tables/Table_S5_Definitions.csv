@@ -1,0 +1,11 @@
+Field or group,Meaning
+ENTREZID,"Unique common gene identifier. The first worksheet has 22,318 rows of genes."
+logFC,Ulcer minus nonulcerated diabetic foot skin. RMA log2 expression for arrays and log2(RPKM + 1) for RNA.
+P_Value and adj_P_Val,Two-sided P value and BH adjustment across the full gene set for that analysis.
+BH_FDR_lt_0_05,Adjusted P below 0.05 in that analysis.
+moderated_SE,"Derived as absolute logFC divided by absolute moderated t when finite and nonzero. A blank is undefined. There are 2,206 primary and 2,242 sensitivity RNA blanks, all with zero effect and P = 1."
+same_nonzero_primary_direction,Both primary estimates have the same nonzero sign.
+overlap31_sensitivity_direction_stable,The RNA effect has the same nonzero sign after excluding GSM3946488 and GSM3946502 together.
+meets_numerical_criteria,Both primary thresholds and both direction checks. Sensitivity significance is not required. Participant independence remains unresolved.
+direction_category,"Same, opposite or at least one zero in the two primary comparisons."
+Interpretation,Group and scan day coincide on the arrays. No adjustment across studies for replication claims. No formal pathway analysis.

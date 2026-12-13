@@ -1,47 +1,25 @@
-# GSE134431 independent DFU-versus-DFS validation
+# GSE134431 · DFU versus nonulcerated diabetic foot skin
 
-This directory contains the GSE134431 bulk analysis and its comparison with
-GSE80178. The within-cohort GSE134431 results are unchanged. The GSE80178
-platform was corrected from Human Gene 1.0 ST to 2.0 ST; see
-[`results/platform2_correction`](results/platform2_correction/README.md).
+This directory retains the study's original public entry point. The word validation in the directory name is historical. Whether the studies shared any participants remains unresolved. Use the current files below.
 
-## Design
+| Analysis | Ulcers | Diabetic controls | Genes with BH adjusted P below 0.05 |
+| --- | ---: | ---: | ---: |
+| Primary | 13 | 8 | 4,976 |
+| Exclude both records labelled 31 | 12 | 7 | 4,995 |
 
-- Primary comparison: 13 diabetic foot ulcer (DFU) samples versus 8
-  nonulcerated diabetic foot-skin (DFS) samples.
-- Declared overlap-31 sensitivity: 12 DFU versus 7 DFS after simultaneous
-  exclusion of GSM3946488 (DFS31) and GSM3946502 (UM31W4).
-- Input expression measure: the official GEO processed RPKM workbook.
-- Transformation: `log2(RPKM + 1)` with no additional between-sample
-  normalization and no expression-based prefilter.
-- Model: limma with a no-intercept DFU/DFS design, DFU minus DFS contrast,
-  robust empirical Bayes moderation, and Benjamini-Hochberg correction.
-- Threshold: BH FDR below 0.05; no fold-change threshold.
+The second analysis excludes GSM3946488 (DFS31) and GSM3946502 (UM31W4) together. The five cross-study matches on ulcer numbers are 07, 15, 24, 27 and 31. Four remain after the exclusion. Numbers alone cannot link donors, visits or specimens.
 
-## Result boundary
+## Inputs and programs
 
-GSE134431 contained 4,976 primary BH-FDR-significant Entrez genes. The corrected
-GSE80178 and GSE134431 DFU-versus-DFS effects share 22,318 unambiguously mapped
-Entrez genes, of which 1,496 meet the existing two-study rule.
+- [Sample list](../../data/rna_samples.csv), [model parameters](../../data/analysis_parameters.json) and [data access](../../DATA_ACCESS.md)
+- [Within-study models](../../code/rna.R) using log2(RPKM + 1) and the DFU minus DFS contrast
+- [Comparison of saved effects](../../code/compare.R) and [check of counts and denominators](../../code/check_evidence.py)
+- [Commands](../../RUN_ORDER.md) and [candidate number matches](../../data/label_matches.csv)
 
-Pathway robustness was not estimated because no pathway collection had been
-prospectively specified for this comparison. No post-hoc pathway enrichment
-was performed. GSE80178 DFU-versus-NFS results were not used.
+## Estimates
 
-## Contents
+- [Primary gene estimates](../../data/rna_primary.csv.gz) and [exclusion estimates](../../data/rna_overlap31_sensitivity.csv.gz)
+- [Array estimates for the matching contrast](../../data/array_primary_DFS.tsv.gz)
+- [Shared gene table](../../supplementary_tables/Table_S5.csv.gz), [counts](../../supplementary_tables/Table_S5_Counts.csv) and [definitions](../../supplementary_tables/Table_S5_Definitions.csv)
 
-- `code/analyze_gse134431_dfu_vs_dfs.R`: public-facing reproduction script.
-- `config/analysis_parameters.json`: analysis settings and input identities.
-- `config/sample_manifest.csv`: exact 21-sample primary cohort and the two
-  jointly excluded sensitivity records.
-- `reference/gse80178_dfu_vs_dfs_gene_effects.tsv.gz`: historical GSE80178
-  effects from the superseded platform configuration.
-- `results/`: GSE134431 primary and sensitivity effects, historical
-  cross-study summaries, and the corrected `platform2_correction` comparison.
-- `CODE_PROVENANCE.md`: relationship between the public script and the script
-  used for the accepted computation.
-
-The official GSE134431 workbook is not redistributed. Download instructions
-and its SHA-256 identity are provided in `../../DATA_ACCESS.md`.
-
-The original `results/analysis_summary.json` and `config/analysis_parameters.json` retain their historical cross-study fields (17,986/0); the GSE134431-only effects remain valid. Use `results/platform2_correction/` for the corrected cross-study comparison.
+The shared set contains 22,318 Entrez genes. The primary adjusted P thresholds were met on both platforms for 1,860 genes. Of these, 364 differed in direction and 1,496 agreed. All 1,496 retained their sign after exclusion and 1,336 remained significant. Scan day coincides with ulcer status in GSE80178. Directional agreement cannot establish independent replication. Nondiabetic controls were excluded from this comparison. Pathway robustness was not assessed.

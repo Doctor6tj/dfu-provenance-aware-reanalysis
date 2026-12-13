@@ -1,0 +1,11 @@
+Measure,Genes
+Shared,22318
+Nonzero pair,20112
+Same nonzero sign,11182
+Both primary thresholds,1860
+Opposite among both significant,364
+Same and direction stable,1496
+Higher in DFU among 1496,313
+Lower in DFU among 1496,1183
+Also significant after exclusion,1336
+Direction only after exclusion,160

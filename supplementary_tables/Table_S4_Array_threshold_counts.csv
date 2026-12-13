@@ -1,0 +1,17 @@
+Array set,DFU vs DFS significant,DFU vs NFS significant,DFU vs pooled significant,Number of genes
+All 12,False,False,False,13358
+All 12,False,False,True,2434
+All 12,False,True,False,126
+All 12,False,True,True,2585
+All 12,True,False,False,22
+All 12,True,False,True,744
+All 12,True,True,False,0
+All 12,True,True,True,6746
+Excluding GSM2114233,False,False,False,15986
+Excluding GSM2114233,False,False,True,2415
+Excluding GSM2114233,False,True,False,90
+Excluding GSM2114233,False,True,True,2375
+Excluding GSM2114233,True,False,False,13
+Excluding GSM2114233,True,False,True,482
+Excluding GSM2114233,True,True,False,0
+Excluding GSM2114233,True,True,True,4654

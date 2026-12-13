@@ -1,0 +1,8 @@
+GEO series,Role in present study,Key boundary
+GSE68183,Trace reused controls,Six control files also appear in GSE80178.
+GSE80178,Compare separate and pooled controls,All ulcers were scanned on one date and all controls on another.
+GSE134431,Compare signed effects with GSE80178,13 ulcers and 8 controls. Excluding both records labelled 31 leaves 12 and 7. Participant overlap across studies is unknown.
+GSE143735,Forearm context,"Four participants with diabetes without DFU, five healers and four nonhealers."
+GSE199939,Foot tissue context,The paper reports wound biopsies. The GEO fields do not resolve each specimen.
+GSE165816,Healing at 12 weeks,14 foot libraries from 11 participants. Model eligibility varied by category.
+All series,Study-specific comparisons,Expression matrices were analysed separately.

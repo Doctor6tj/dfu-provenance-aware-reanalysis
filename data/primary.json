@@ -1,0 +1,16 @@
+{
+  "gene_level_counts": {
+    "DFU_vs_DFS": {
+      "bh_fdr_lt_0_05": 7512
+    },
+    "DFU_vs_NFS": {
+      "bh_fdr_lt_0_05": 9457
+    },
+    "DFU_vs_FS_NAIVE": {
+      "bh_fdr_lt_0_05": 12509
+    },
+    "DFS_vs_NFS": {
+      "bh_fdr_lt_0_05": 0
+    }
+  }
+}

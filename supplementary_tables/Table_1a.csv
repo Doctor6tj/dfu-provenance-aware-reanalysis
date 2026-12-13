@@ -1,0 +1,8 @@
+GEO series,Platform / modality,Tissue / compartment,Accession records,Mapped analytic units
+GSE68183,GPL16686 microarray,Intact foot skin,6,0 additional arrays
+GSE80178,GPL16686 microarray,Ulcer and intact foot skin,12,12 arrays
+GSE134431,Bulk RNA sequencing,Ulcer and intact diabetic foot skin,21,21 specimens
+GSE143735,Bulk RNA sequencing,Intact forearm skin,13,13 participants
+GSE199939,Bulk RNA sequencing,"Foot biopsies, individual ulcer status uncertain",21,21 specimens
+GSE165816,Single-cell RNA sequencing,"Foot, forearm and blood",54,27 participants
+Total,Six series,Multiple tissues,127,94 analytic units
