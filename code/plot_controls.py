@@ -21,6 +21,8 @@ def set_theme() -> None:
         "font.family": "Arial", "font.size": 7.5, "axes.titlesize": 8.5,
         "axes.labelsize": 7.5, "xtick.labelsize": 6.8, "ytick.labelsize": 6.8,
         "legend.fontsize": 6.5, "axes.edgecolor": COLORS["dark"],
+        "xtick.major.width": 1.0, "ytick.major.width": 1.0,
+        "xtick.minor.width": 1.0, "ytick.minor.width": 1.0,
         "axes.linewidth": 1.0, "axes.labelcolor": COLORS["text"],
         "xtick.color": COLORS["text"], "ytick.color": COLORS["text"],
         "text.color": COLORS["text"], "savefig.facecolor": "white",

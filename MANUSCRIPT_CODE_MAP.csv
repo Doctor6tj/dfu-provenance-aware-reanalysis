@@ -1,9 +1,19 @@
 Item,Program or source,Inputs or output,Scope
-Table 1 and Tables S1–S3,code/check_evidence.py,data/array_files.csv and supplementary_tables,File checks and linked counts. Clinical roles curated from GEO and the original articles.
+Table 1 and Tables S1–S3,code/check_evidence.py,data/array_files.csv and data/foot_files.csv and supplementary_tables,File checks and linked counts. Clinical roles curated from GEO and the original articles.
 Figure 1,code/plot_workflow.py and code/render_layout.py,data/workflow.json and data/cross_summary.csv,Study design
 Figure 2,code/plot_controls.py,data/array_files.csv,Control identities
-Figure 3 and Table S4,code/plot_comparisons.py and code/check_evidence.py,data/reuse.csv and both array sets,Comparator choice
+Figure 3 and Table S4,code/plot_comparisons.py and code/check_evidence.py,data/array_files.csv and data/reuse.csv and both array sets,Comparator choice
 Figure 4 and Table S5,code/compare.R and code/plot_comparisons.py,supplementary_tables/Table_S5.csv.gz and data/cross_summary.csv,Descriptive comparison only
 Supplementary Figure S1 and Table S2,code/plot_cells.R and code/check_evidence.py,"data/umap.csv.gz, data/FigureS1* and data/cell_tests.csv.gz",Participant-level healing outcomes
 RNA estimates,code/rna.R,data/analysis_parameters.json,Primary and joint exclusion
 Array and single-cell estimates,code/prepare_sources.py and RUN_ORDER.md,data/archive_inputs.csv and original deposits,Archived analysis programs and selected dependencies
+Supplementary Figure S2,code/plot_diagnostics.py,Table_S5_Sample_distributions.csv and Table_S5_Residual_variance.csv,Post hoc diagnostic plots
+RNA mapping and expression diagnostics,code/diagnostics.R,RPKM workbook and corrected primary array expression matrix,No model refitting
+Array exclusion and RNA abundance,code/compare_checks.py,Saved per-gene estimates and Table S5,Descriptive post hoc comparisons
+Figure S3,code/plot_sensitivity.py,Table S4 Array omissions and Table S5 Sensitivity and Directions,Post hoc plots
+Table S4 Array omissions,code/arrays.R,Original CEL archives,Repeat RMA before each omission fit and process controls separately
+Table S5 Sensitivity and Directions,code/rna_sensitivity.R and code/summarise.py,GSE134431 RPKM workbook and 12 omission fits,Full-family BH before matching
+Table S3 GEO sources,GEO series matrices,Series metadata and archive hashes,Contributor and release records
+"Tables S3 and S4, metadata and sensitivity summaries",code/check_evidence.py and DATA_ACCESS.md,"data/array_omissions.csv.gz, data/sensitivity_membership.csv.gz and the three primary array contrasts","Input digest, separate signs among pooled-only genes and retention in 12 omissions. Metadata provenance is documented separately."
+Table S5 group summaries and restricted comparison,code/rna_checks.py and code/check_evidence.py,External RNA workbook and primary estimates,Descriptive checks on saved mappings. No model fitting.
+Supplementary Data for Table S4,code/arrays.R and code/check_omissions.py,Supplementary_Data.zip or data/array_omission_fits,12 omissions with 4 contrasts and 26015 genes per contrast. Read stored results without refitting.

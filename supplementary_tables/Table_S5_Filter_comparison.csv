@@ -1,0 +1,4 @@
+Analysis of the 12177 shared genes eligible after filtering,Both thresholds,Same direction and RNA sign retained,Opposite signs,BH adjustment for RNA
+Original results restricted to eligible genes,1307,1274,33,All 26107 originally tested genes. No refit.
+Filtered fit,1320,1284,36,All 13083 eligible RNA genes
+Filtered fit with trend,1346,1311,35,All 13083 eligible RNA genes

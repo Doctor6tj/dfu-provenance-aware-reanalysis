@@ -1,19 +1,19 @@
-signature_rank,gene,fulltext_printed_symbol,supporting_workbooks
-1,PLA2G2A,PLA2GA,MOESM5;MOESM6;MOESM7
-2,MMP1,MMP1,MOESM5;MOESM6;MOESM7
-3,CHI3L1,CHI3L1,MOESM5;MOESM7
-4,TIMP1,TIMP1,MOESM5;MOESM6
-5,SFRP4,SFRP4,MOESM5;MOESM7
-6,FTH1,FTH1,MOESM5;MOESM7
-7,FN1,FN1,MOESM5;MOESM6
-8,MT2A,MT2A,MOESM5;MOESM7
-9,LUM,LUM,MOESM5;MOESM6
-10,CHI3L2,CHI3L2,MOESM5;MOESM7
-11,MMP13,MMP13,MOESM7
-12,HIF1A,HIF1A,
-13,CCL20,CCL20,MOESM7
-14,TPM2,TPM2,MOESM5;MOESM6;MOESM7
-15,ASPN,ASPN,MOESM6;MOESM7
-16,MMP3,MMP3,MOESM7
-17,TNFAIP6,TNFAIP6,
-18,IL6,IL6,
+signature_rank,gene,fulltext_printed_symbol,supporting_workbooks,gene_list_source,workbook_cells,also_HE_annotation_marker,symbol_decision
+1,PLA2G2A,PLA2GA,MOESM5;MOESM6;MOESM7,"Theocharidis et al. (2022), Methods, HE-Fibro gene set",MOESM5 Sheet1 B72 | MOESM6 Sheet1 B24 | MOESM7 Sheet1 B62,True,Used PLA2G2A as in the Results and the listed workbook cells.
+2,MMP1,MMP1,MOESM5;MOESM6;MOESM7,"Theocharidis et al. (2022), Methods, HE-Fibro gene set","MOESM5 Sheet1 B73 | MOESM6 Sheet1 B62 | MOESM7 Sheet1 B32, B140",True,As printed
+3,CHI3L1,CHI3L1,MOESM5;MOESM7,"Theocharidis et al. (2022), Methods, HE-Fibro gene set",MOESM5 Sheet1 B74 | MOESM7 Sheet1 B34,True,As printed
+4,TIMP1,TIMP1,MOESM5;MOESM6,"Theocharidis et al. (2022), Methods, HE-Fibro gene set",MOESM5 Sheet1 B75 | MOESM6 Sheet1 B150,True,As printed
+5,SFRP4,SFRP4,MOESM5;MOESM7,"Theocharidis et al. (2022), Methods, HE-Fibro gene set","MOESM5 Sheet1 B76 | MOESM7 Sheet1 B47, B64",True,As printed
+6,FTH1,FTH1,MOESM5;MOESM7,"Theocharidis et al. (2022), Methods, HE-Fibro gene set",MOESM5 Sheet1 B77 | MOESM7 Sheet1 B36,True,As printed
+7,FN1,FN1,MOESM5;MOESM6,"Theocharidis et al. (2022), Methods, HE-Fibro gene set",MOESM5 Sheet1 B78 | MOESM6 Sheet1 B71,True,As printed
+8,MT2A,MT2A,MOESM5;MOESM7,"Theocharidis et al. (2022), Methods, HE-Fibro gene set","MOESM5 Sheet1 B80 | MOESM7 Sheet1 B40, B91, B141",True,As printed
+9,LUM,LUM,MOESM5;MOESM6,"Theocharidis et al. (2022), Methods, HE-Fibro gene set",MOESM5 Sheet1 B81 | MOESM6 Sheet1 B70,True,As printed
+10,CHI3L2,CHI3L2,MOESM5;MOESM7,"Theocharidis et al. (2022), Methods, HE-Fibro gene set",MOESM5 Sheet1 B79 | MOESM7 Sheet1 B35,True,As printed
+11,MMP13,MMP13,MOESM7,"Theocharidis et al. (2022), Methods, HE-Fibro gene set",MOESM7 Sheet1 B38,False,As printed
+12,HIF1A,HIF1A,,"Theocharidis et al. (2022), Methods, HE-Fibro gene set",Not found in MOESM5–7,False,As printed
+13,CCL20,CCL20,MOESM7,"Theocharidis et al. (2022), Methods, HE-Fibro gene set",MOESM7 Sheet1 B39,False,As printed
+14,TPM2,TPM2,MOESM5;MOESM6;MOESM7,"Theocharidis et al. (2022), Methods, HE-Fibro gene set",MOESM5 Sheet1 B14 | MOESM6 Sheet1 B5 | MOESM7 Sheet1 B129,False,As printed
+15,ASPN,ASPN,MOESM6;MOESM7,"Theocharidis et al. (2022), Methods, HE-Fibro gene set",MOESM6 Sheet1 B64 | MOESM7 Sheet1 B43,True,As printed
+16,MMP3,MMP3,MOESM7,"Theocharidis et al. (2022), Methods, HE-Fibro gene set",MOESM7 Sheet1 B33,False,As printed
+17,TNFAIP6,TNFAIP6,,"Theocharidis et al. (2022), Methods, HE-Fibro gene set",Not found in MOESM5–7,False,As printed
+18,IL6,IL6,,"Theocharidis et al. (2022), Methods, HE-Fibro gene set",Not found in MOESM5–7,False,As printed

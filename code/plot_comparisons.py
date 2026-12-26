@@ -27,6 +27,8 @@ def heading(ax, letter, title):
 
 def configure():
     plt.rcParams.update({
+        "xtick.major.width": 1.0, "ytick.major.width": 1.0,
+        "xtick.minor.width": 1.0, "ytick.minor.width": 1.0,
         "axes.linewidth": 1.0,
         "font.family": "Arial",
         "font.size": 7,
@@ -63,25 +65,20 @@ def figure_three(reuse_file, primary_file, sensitivity_file, output_dir, dpi, fi
                                   gridspec_kw={"width_ratios": [1, 0.9, 1.05]})
     fig.subplots_adjust(left=0.075, right=0.985, top=0.87, bottom=0.16, wspace=0.47)
     heading(a, "A", "Counting shared controls")
-    for y, left, right, label in [(1, 6, 12, "Control records and files"),
-                                  (0, 1, 2, "Series and control sets")]:
-        a.text(0, y + 0.22, label, fontsize=6.7)
-        a.plot([left, right], [y, y], color=GREY, lw=1)
-        a.scatter([left, right], [y, y], c=[BLUE, GREY], s=26, zorder=3)
-        a.text(left, y - 0.15, str(left), ha="center", va="top", color=BLUE)
-        a.text(right, y + 0.09, str(right), ha="center", va="bottom", color=GREY)
-    a.set(xlim=(0, 13), ylim=(-0.45, 1.8), xlabel="Count")
+    files = pd.read_csv(reuse_file.parent / "array_files.csv")
+    controls = files[files.group.isin(["DFS", "NFS"])]
+    n_records, n_distinct = len(controls), controls.sha256.nunique()
+    assert n_records == 12 and n_distinct == 6
+    a.barh([1, 0], [n_records, n_distinct], color=[GREY, BLUE], height=.18)
+    for y, value, label in [(1, n_records, "Control accessions"), (0, n_distinct, "Distinct control files")]:
+        a.text(0, y+.12, label, fontsize=6.7, va="bottom")
+        a.text(value+.26, y, str(value), fontsize=6.8, va="center")
+    a.set(xlim=(0, 14), ylim=(-.32, 1.20), xlabel="Count")
+    a.set_xticks([0, 3, 6, 9, 12])
     a.set_yticks([])
     a.grid(axis="x", alpha=0.25,linewidth=1.0)
+    a.set_axisbelow(True)
     a.spines[["top", "right", "left"]].set_visible(False)
-    a.legend(
-        handles=[
-            Line2D([], [], marker="o", color=GREY, linestyle="", label="Before matching"),
-            Line2D([], [], marker="o", color=BLUE, linestyle="", label="After matching"),
-        ],
-        loc="upper left", frameon=False, fontsize=6.2, markerscale=0.7,
-        handletextpad=0.3, borderaxespad=0,
-    )
 
     heading(b, "B", "Reused-control effects")
     b.axis("off")
@@ -91,7 +88,7 @@ def figure_three(reuse_file, primary_file, sensitivity_file, output_dir, dpi, fi
         ("Maximum absolute difference", f"{gene['maximum_absolute_logFC_difference']:.2g}"),
     ]
     for index, (label, value) in enumerate(metrics):
-        y = 0.88 - index * 0.29
+        y = 0.98 - index * 0.32
         b.text(0.04, y, label, transform=b.transAxes, va="top", fontsize=6.8)
         b.text(0.04, y - 0.12, value, transform=b.transAxes, va="top",
                fontsize=10, fontweight="bold")
@@ -99,7 +96,7 @@ def figure_three(reuse_file, primary_file, sensitivity_file, output_dir, dpi, fi
 
     heading(c, "C", "Comparison sensitivity")
     labels = ["All 12, DFU vs DFS", "All 12, DFU vs NFS", "All 12, pooled",
-              "Exclude array, DFU vs DFS", "Exclude array, DFU vs NFS", "Exclude array, pooled"]
+              "−GSM2114233, DFU vs DFS", "−GSM2114233, DFU vs NFS", "−GSM2114233, pooled"]
     positions = list(range(5, -1, -1))
     c.barh(positions, counts, color=[BLUE, BLUE, ORANGE, BLUE, BLUE, ORANGE], height=0.38)
     c.set_yticks([])
@@ -145,26 +142,30 @@ def figure_four(summary_file, table_file, output_dir, dpi, final):
               s=2, c=BLUE, alpha=0.15, linewidths=0, rasterized=True)
     b.axhline(0, color=GREY, lw=1.0, ls="--")
     b.axvline(0, color=GREY, lw=1.0, ls="--")
-    b.set_xlabel("GSE80178 logFC (DFU − DFS)")
-    b.set_ylabel("GSE134431 logFC (DFU − DFS)")
+    b.set_xlabel("Array mean log$_{2}$ expression, DFU − DFS")
+    b.set_ylabel("RNA mean log$_{2}$(RPKM + 1), DFU − DFS")
     b.spines[["top", "right"]].set_visible(False)
-    b.text(0.03, 0.975, f"Pearson r = {summary['pearson_logFC']:.3f}\n"
-           f"Spearman ρ = {summary['spearman_logFC']:.3f}\n"
-           f"Same nonzero sign = {summary['same_nonzero_sign_fraction']:.1%}",
-           transform=b.transAxes, va="top", fontsize=6.5,
-           bbox={"facecolor": "white", "edgecolor": "#DEE3E7", "alpha": 0.95})
-
+    # All summary text is outside the scatter axes. Counts come from the actual indicator columns.
+    both = table.gse80178_BH_FDR_lt_0_05 & table.gse134431_primary_BH_FDR_lt_0_05
+    agreement = table.meets_numerical_criteria
+    rows = [(len(table), "shared genes", TEXT),
+            (int(both.sum()), "significant in both", TEXT),
+            (int(agreement.sum()), "concordant direction", ORANGE),
+            (int((agreement & table.gse134431_sensitivity_BH_FDR_lt_0_05).sum()),
+             "also significant after\nRNA exclusions", TEXT)]
+    assert rows[2][0] == int(summary["genes_meeting_numerical_criteria"])
     heading(c, "C", "Shared genes")
     c.axis("off")
-    c.text(0.03, 0.89, f"{int(summary['common_entrez_genes']):,}", transform=c.transAxes,
-           fontweight="bold", fontsize=13)
-    c.text(0.03, 0.81, "common Entrez genes", transform=c.transAxes)
-    c.text(0.03, 0.60, f"{int(summary['genes_meeting_numerical_criteria']):,}", transform=c.transAxes,
-           fontweight="bold", fontsize=13, color=ORANGE)
-    c.text(0.03, 0.48, "met significance\nand direction criteria", transform=c.transAxes)
-    c.text(0.03, 0.27, "Participant overlap\nnot resolved", transform=c.transAxes,
-           fontsize=7, linespacing=1.3)
-    c.text(0.03, 0.055, "Array scan dates differed\nby ulcer status", transform=c.transAxes, fontsize=7)
+    for i, (number, label, colour) in enumerate(rows):
+        height = 0.985 - i * 0.17
+        c.text(0, height, f"{number:,}", transform=c.transAxes, va="top", fontweight="bold",
+               fontsize=10.3, color=colour)
+        c.text(0, height - 0.071, label, transform=c.transAxes, va="top", fontsize=7.2)
+    c.plot([0, 0.98], [0.265, 0.265], color="#A6B4BE", lw=1.0, transform=c.transAxes)
+    c.text(0, 0.225, f"Pearson r = {summary['pearson_logFC']:.3f}\n"
+           f"Spearman ρ = {summary['spearman_logFC']:.3f}\n"
+           f"Sign match (nonzero): {summary['same_nonzero_sign_fraction']:.1%}",
+           transform=c.transAxes, va="top", fontsize=7, linespacing=1.36)
     save_figure(fig, output_dir, "Figure_4", dpi, final)
     plt.close(fig)
 
@@ -179,3 +180,6 @@ if __name__=="__main__":
     configure()
     figure_three(d/"reuse.csv",d/"primary.json",d/"sensitivity.json",out,600,True)
     figure_four(d/"cross_summary.csv",home/"supplementary_tables/Table_S5.csv.gz",out,600,True)
+
+
+

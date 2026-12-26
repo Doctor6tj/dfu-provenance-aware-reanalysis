@@ -1,0 +1,3 @@
+Group,Specimens,Median zero genes per specimen,Median of specimen medians,"Median within-group variance for the 5429 genes with mean in (0, 0.1]"
+DFU,13,7269.0,0.4030669855863838,0.0003592536186079117
+DFS,8,5921.5,0.6301402815258157,0.0007751764635392371

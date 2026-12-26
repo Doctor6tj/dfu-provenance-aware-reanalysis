@@ -6,3 +6,6 @@
 "jsonlite","2.0.0"
 "grid","4.5.3"
 "gtable","0.3.6"
+"R.utils","2.13.0"
+"scales","1.4.0"
+"ragg","1.5.2"

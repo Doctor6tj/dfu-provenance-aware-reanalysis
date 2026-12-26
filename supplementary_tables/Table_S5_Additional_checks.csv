@@ -1,0 +1,17 @@
+Post hoc comparison,Genes
+All RNA genes,26107
+RNA mean = 0,3495
+"RNA mean in (0, 0.1]",5429
+"Of these, RNA BH below 0.05",923
+"Of those significant, lower in ulcers",912
+"From (0, 0.1] in original agreement set",15
+Nonzero pairs with mean RNA <= 1,9730
+Same sign among these pairs with mean RNA <= 1,4163
+Nonzero pairs with mean RNA > 1,10382
+Same sign among these pairs with mean RNA > 1,7019
+Original agreement set,1496
+Array exclusion set,1285
+Retained after array exclusion,1275
+Lost after array exclusion,221
+Gained after array exclusion,10
+Opposite array sign in original agreement set,0

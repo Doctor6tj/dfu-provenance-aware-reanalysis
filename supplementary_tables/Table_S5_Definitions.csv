@@ -9,3 +9,14 @@ overlap31_sensitivity_direction_stable,The RNA effect has the same nonzero sign 
 meets_numerical_criteria,Both primary thresholds and both direction checks. Sensitivity significance is not required. Participant independence remains unresolved.
 direction_category,"Same, opposite or at least one zero in the two primary comparisons."
 Interpretation,Group and scan day coincide on the arrays. No adjustment across studies for replication claims. No formal pathway analysis.
+Additional checks,"Descriptive checks after the primary analysis. Array exclusion replaces only the array results by the stored estimates without GSM2114233, using the BH adjustment of that 11-array analysis. RNA results are unchanged."
+RNA mapping,All 21 RNA measurements on a row had to be finite. Each retained row maps uniquely to one Entrez identifier.
+Sample distributions,"Quantiles across genes for each sample. Arrays use RMA log2 expression for 26,015 genes. RNA uses log2(RPKM + 1) for 26,107 genes. Zeros are counted on these scales."
+Residual variance,"Means and residual variances use all included samples within each platform. Variance is the sum of squared deviations from group means divided by residual degrees of freedom (9 array or 19 RNA), before moderation. Intervals are left-open and right-closed. The RNA zero row is a separate stratum."
+RNA abundance strata,The means used for the split at 1 are averages of log2(RPKM + 1) over all 21 samples. Bins and cutoffs were chosen after analysis and do not alter any significance test.
+Sensitivity,Each row changes one platform. Original uses all arrays and unfiltered RNA. A GSM identifies the single omitted array. Filtered uses RPKM ≥1 in ≥3 of 21 samples for both RNA fits. Trend adds a mean-dependent prior variance to the filtered fits.
+"RNA_pass, RNA_pair_pass","Genes meeting BH adjusted P < 0.05 in the full RNA test family, before and after joint exclusion of the two records labelled 31. The same RNA_tested denominator applies to each. Array counts appear in S4."
+"shared, both","Shared Entrez genes, then those meeting both full-family thresholds for the selected array fit and the 21-sample RNA fit."
+Directions,"Strata use the original 21-sample mean of log2(RPKM + 1). Each direction pair gives the sign on the array first and the sign in RNA second, for DFU minus DFS among genes meeting both thresholds. Same_sign adds up_up and down_down."
+"agreement, also_pair_pass",Agreement additionally requires retention of the RNA sign after the two exclusions. Also_pair_pass requires significance in that 19-sample fit as well.
+"retained, left, entered, ineligible","Membership changes relative to the original 1,496. Ineligible counts the subset of those leaving that no longer qualified for testing. Gene identifiers and membership are in data/sensitivity_membership.csv.gz."

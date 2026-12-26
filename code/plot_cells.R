@@ -1,4 +1,8 @@
 # Draw the supplementary figure from saved coordinates and summaries on Windows.
+if (!requireNamespace("R.utils", quietly=TRUE) || packageVersion("R.utils") < "2.13.0") {
+  stop("Please install R.utils >= 2.13.0 for the compressed coordinate file")
+}
+if (!requireNamespace("scales", quietly=TRUE)) stop("Please install scales")
 suppressPackageStartupMessages({
   library(ggplot2)
   library(patchwork)
@@ -56,9 +60,12 @@ palette_values <- setNames(
 )
 theme_article_body <- theme_classic(base_family = "Arial", base_size = 7.5) +
   theme(
+    plot.background = element_rect(fill = "white", colour = NA),
+    axis.line = element_line(linewidth = 0.55),
+    axis.ticks = element_line(linewidth = 0.55),
     axis.title = element_text(size = 7.5),
     axis.text = element_text(size = 6.8, color = "#27323C"),
-    strip.background = element_rect(fill = "#F1F3F4", color = "#8793A0", linewidth = 0.35),
+    strip.background = element_rect(fill = "#F1F3F4", color = "#8793A0", linewidth = 0.55),
     strip.text = element_text(
       size = 6.2, face = "bold", color = "#27323C", lineheight = 0.95,
       margin = margin(1.2, 1.0, 1.2, 1.0, unit = "pt")
@@ -76,12 +83,12 @@ umap[, draw_order := frank(
 setorder(umap, draw_order)
 pA_body <- ggplot(umap, aes(UMAP_1, UMAP_2, color = cell_type)) +
   geom_point(size = 0.19, alpha = 0.60, stroke = 0) +
-  geom_label_repel(fill="white",label.size=0,label.padding=unit(0.08,"lines"),
+  geom_label_repel(fill="white",linewidth=0.51,label.padding=unit(0.08,"lines"),
     data = label_positions,
     aes(x = UMAP_1, y = UMAP_2, label = display_label),
     inherit.aes = FALSE, size = 2.25, family = "Arial", color = "#27323C",
     seed = 20260826L, box.padding = 0.25, point.padding = 0.15,
-    min.segment.length = 0, segment.color = "#7A8590", segment.size = 0.25,
+    min.segment.length = 0, segment.color = "#7A8590", segment.size = 0.55,
     max.overlaps = Inf
   ) +
   scale_color_manual(values = palette_values) +
@@ -91,8 +98,8 @@ pA_body <- ggplot(umap, aes(UMAP_1, UMAP_2, color = cell_type)) +
 
 facet_labels <- setNames(display_map$display_label, display_map$cell_type)
 pB_body <- ggplot(abundance, aes(group_label, participant_cell_fraction, color = group_label)) +
-  geom_boxplot(width = 0.56, outlier.shape = NA, linewidth = 0.35) +
-  geom_jitter(width = 0.10, height = 0, size = 0.85, alpha = 0.9) +
+  geom_boxplot(width = 0.56, outlier.shape = NA, linewidth = 0.55) +
+  geom_jitter(width = 0.10, height = 0, size = 1.25, stroke = 0, alpha = 0.9) +
   facet_wrap(~cell_type, ncol = 4, scales = "free_y", labeller = as_labeller(facet_labels)) +
   scale_color_manual(values = c("Healer" = "#4B7EAF", "Nonhealer" = "#D88931")) +
   labs(x = NULL, y = "Participant cell fraction") +
@@ -104,8 +111,8 @@ pB_body <- ggplot(abundance, aes(group_label, participant_cell_fraction, color =
   )
 
 pC_body <- ggplot(de_summary, aes(minimum_global_FDR, display_label)) +
-  geom_vline(xintercept = 0.05, linetype = "dashed", linewidth = 0.4, color = "#7D858D") +
-  geom_point(shape = 21, size = 3.0, fill = "#5A9B55", color = "#3F7440", stroke = 0.35) +
+  geom_vline(xintercept = 0.05, linetype = "dashed", linewidth = 0.55, color = "#7D858D") +
+  geom_point(shape = 21, size = 3.0, fill = "#5A9B55", color = "#3F7440", stroke = 0.85) +
   scale_x_log10(
     limits = c(0.03, 1), breaks = c(0.05, 0.1, 0.3, 1.0),
     labels = c("0.05", "0.10", "0.30", "1.00")
@@ -114,7 +121,7 @@ pC_body <- ggplot(de_summary, aes(minimum_global_FDR, display_label)) +
   theme_article_body +
   theme(plot.margin = margin(1.5, 10, 8, 10, unit = "pt"))
 
-add_sq3_header <- function(plot, tag, title, subtitle, figure_id, panel_id) {
+add_panel_header <- function(plot, tag, title, subtitle, figure_id, panel_id) {
   g <- ggplotGrob(plot)
   panel_rows <- g$layout[grepl("^panel", g$layout$name), , drop = FALSE]
   if (!nrow(panel_rows)) stop("No scientific panel found for ", panel_id)
@@ -147,19 +154,19 @@ add_sq3_header <- function(plot, tag, title, subtitle, figure_id, panel_id) {
   shared_header_grob <- grobTree(tag_grob, title_grob, subtitle_grob)
   g <- gtable_add_grob(
     g, shared_header_grob, t = 1, l = 1, r = ncol(g), clip = "off",
-    name = paste0("sq3-shared-rendered-header-", panel_id)
+    name = paste0("panel-header-", panel_id)
   )
   g
 }
-gA <- add_sq3_header(
-  pA_body, "A", "Outcome-blinded cell-type annotation",
+gA <- add_panel_header(
+  pA_body, "A", "Cell types by marker expression",
   "39,238 retained singlets", "FigureS1", "A"
 )
-gB <- add_sq3_header(
+gB <- add_panel_header(
   pB_body, "B", "Participant-level cell-type fractions",
   "Eight categories including unresolved cells", "FigureS1", "B"
 )
-gC <- add_sq3_header(
+gC <- add_panel_header(
   pC_body, "C", "Global FDR minima",
   "65,624 tests, minimum 0.309", "FigureS1", "C"
 )
@@ -173,12 +180,13 @@ invisible(dev.off())
 png_path <- file.path(output_dir, "FigureS1_600dpi.png")
 pdf_path <- file.path(output_dir, "FigureS1.pdf")
 ggplot2::ggsave(
-  png_path, figure, width = 180, height = 195, units = "mm", dpi = 600,
+  png_path, figure, device = ragg::agg_png, width = 180, height = 195, units = "mm", dpi = 600,
   bg = "white", limitsize = FALSE
 )
 ggplot2::ggsave(
   pdf_path, figure, device = grDevices::cairo_pdf,
   width = 180, height = 195, units = "mm", bg = "white", limitsize = FALSE
 )
+
 
 

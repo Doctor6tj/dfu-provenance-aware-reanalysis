@@ -1,0 +1,2 @@
+Input,File,Source URL,Archived SHA-256,Retrieved SHA-256,Data used
+GSE134431,GSE134431_181016_diabetic_rna-seq_results.gene.rpkm.xlsx,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE134nnn/GSE134431/suppl/GSE134431_181016_diabetic_rna-seq_results.gene.rpkm.xlsx,252eeb2727a11bb768b56108ead4d6022051b49ffaf36c49f73bf50b94e55c21,252eeb2727a11bb768b56108ead4d6022051b49ffaf36c49f73bf50b94e55c21,Expression estimates used the workbook. The series matrix supplies metadata only.
